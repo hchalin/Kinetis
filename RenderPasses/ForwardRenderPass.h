@@ -9,7 +9,7 @@
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
     public:
-        ForwardRenderPass(MTK::View* view);
+        ForwardRenderPass(NS::SharedPtr<MTK::View> view);
         const std::string label = "Forward Render Pass";
         /**
          *      Add the following:

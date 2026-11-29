@@ -30,10 +30,11 @@ add_executable(Kinetis
         Backend/MetalCppImplementation.cpp
         Rendering/Renderer.cpp
         Rendering/Renderer.h
-        RenderPasses/GBufferPass.cpp
-        RenderPasses/GBufferPass.h
-        RenderPasses/LightingPass.cpp
-        RenderPasses/LightingPass.h
+        # Remove for now until we finish forward render pass
+#        RenderPasses/GBufferPass.cpp
+#        RenderPasses/GBufferPass.h
+#        RenderPasses/LightingPass.cpp
+#        RenderPasses/LightingPass.h
         RenderPasses/RenderPass.h
         View/Scheduler.cpp
         View/Scheduler.h

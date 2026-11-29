@@ -5,7 +5,7 @@
 #include "ForwardRenderPass.h"
 
 namespace kinetis {
-    ForwardRenderPass::ForwardRenderPass(MTK::View* view): RenderPass(view) {
+    ForwardRenderPass::ForwardRenderPass(NS::SharedPtr<MTK::View> view): RenderPass(view) {
         // TODO fix the view initialization
 
     }

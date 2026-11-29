@@ -7,7 +7,7 @@
 namespace kinetis {
 
 
-LightingPass::LightingPass(MTK::View *view): RenderPass(view),
+LightingPass::LightingPass(MTK::View& view): RenderPass(view),
     _label("Lighting Render Pass")
 {
 

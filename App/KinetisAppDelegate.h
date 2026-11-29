@@ -12,16 +12,26 @@
 #include "../View/KinetisViewDelegate.h"
 #include "Simulation/Simulation.h"
 
-class KinetisAppDelegate : public NS::ApplicationDelegate {
-public:
-    virtual ~KinetisAppDelegate();
-    void applicationDidFinishLaunching(NS::Notification *pNotification) override;
-    void applicationWillFinishLaunching(NS::Notification *pNotification) override;
-    bool applicationShouldTerminateAfterLastWindowClosed(NS::Application *pSender) override;
-private:
-    NS::SharedPtr<NS::Window> _window;
-    NS::SharedPtr<MTK::View> _view;
-    NS::SharedPtr<MTL::Device> _device;
-    kinetis::Simulation _simulation;
-    std::unique_ptr<KinetisViewDelegate> _viewDelegate;
-};
+
+/**
+ *      This is the application 'controller'
+ */
+namespace kinetis {
+    class KinetisAppDelegate : public NS::ApplicationDelegate {
+    public:
+        ~KinetisAppDelegate() override;
+
+        void applicationDidFinishLaunching(NS::Notification *pNotification) override;
+
+        void applicationWillFinishLaunching(NS::Notification *pNotification) override;
+
+        bool applicationShouldTerminateAfterLastWindowClosed(NS::Application *pSender) override;
+
+    private:
+        NS::SharedPtr<NS::Window> _window;
+        NS::SharedPtr<MTK::View> _view;
+        NS::SharedPtr<MTL::Device> _device;
+        kinetis::Simulation _simulation;
+        std::unique_ptr<KinetisViewDelegate> _viewDelegate;
+    };
+}

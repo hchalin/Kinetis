@@ -16,9 +16,11 @@
 
 class Renderer;
 
+namespace kinetis {
+
 class KinetisViewDelegate : public MTK::ViewDelegate {
 public:
-    KinetisViewDelegate(MTL::Device* pDevice, kinetis::Simulation& sim);
+    KinetisViewDelegate(MTL::Device* pDevice, kinetis::Simulation& sim, NS::SharedPtr<MTK::View> view);
     ~KinetisViewDelegate() override;
     void drawableSizeWillChange(class MTK::View *pView, CGSize size) override;
     void drawInMTKView(class MTK::View *pView) override;
@@ -29,3 +31,4 @@ private:
     // This schedular is in charge of controlling the render loop between the physics and render engine
     kinetis::Scheduler _scheduler;
 };
+}

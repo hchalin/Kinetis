@@ -9,15 +9,19 @@
 
 #include "RenderPasses/ForwardRenderPass.h"
 
-class Renderer final {
-public:
-    explicit Renderer(MTL::Device *pDevice);
-    ~Renderer();
-    void draw(MTK::View* pView);
-private:
-    MTL::Device* _pDevice;
-    NS::SharedPtr<MTL::CommandQueue> _commandQueue;
+namespace kinetis {
+    class Renderer final {
+    public:
+        explicit Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view);
 
-    kinetis::ForwardRenderPass _forwardRenderPass;
+        ~Renderer();
 
-};
+        void draw(MTK::View *pView);
+
+    private:
+        MTL::Device *_pDevice;
+        NS::SharedPtr<MTL::CommandQueue> _commandQueue;
+
+        ForwardRenderPass _forwardRenderPass;
+    };
+}

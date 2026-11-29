@@ -6,6 +6,8 @@
 #include "../View/KinetisViewDelegate.h"
 
 
+namespace kinetis {
+
 
 KinetisAppDelegate::~KinetisAppDelegate() {
 }
@@ -35,7 +37,7 @@ void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification *pNotifi
     _view->setColorPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
 
     //* create and assign view delegate to view
-    _viewDelegate = std::make_unique<KinetisViewDelegate>(_device.get(), _simulation);
+    _viewDelegate = std::make_unique<KinetisViewDelegate>(_device.get(), _simulation, _view);
     _view->setDelegate( _viewDelegate.get() );
 
     _window->setContentView( _view.get());
@@ -43,7 +45,7 @@ void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification *pNotifi
 
     _window->makeKeyAndOrderFront(nullptr);
 
-    NS::Application* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
+    auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
     pApp->activateIgnoringOtherApps(true);
 
 }
@@ -60,3 +62,4 @@ bool KinetisAppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::App
 }
 
 
+}

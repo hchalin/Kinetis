@@ -32,9 +32,9 @@ namespace kinetis {
 
     protected:
         // Constructor
-        explicit RenderPass(MTK::View *view) : _pView(view) {
+        explicit RenderPass(NS::SharedPtr<MTK::View> view) : _view(view) {
         };
-        MTK::View *_pView;
+        NS::SharedPtr<MTK::View> _view;
         const std::string label;
     };
 }

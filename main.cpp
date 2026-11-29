@@ -10,7 +10,7 @@ int main() {
         std::cout << "MDLAsset Found!" << std::endl;
 
     NS::AutoreleasePool* pool = NS::AutoreleasePool::alloc()->init();
-    KinetisAppDelegate appDelegate;
+    kinetis::KinetisAppDelegate appDelegate;
     NS::Application* app = NS::Application::sharedApplication();
     app->setDelegate(&appDelegate);
     app->run();

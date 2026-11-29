@@ -6,7 +6,7 @@
 
 namespace kinetis {
 
-GBufferPass::GBufferPass(MTK::View *view) : RenderPass(view),
+GBufferPass::GBufferPass(MTK::View& view) : RenderPass(view),
     _label("G-Buffer Render Pass")
 {
 
