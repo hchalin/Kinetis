@@ -11,14 +11,13 @@ namespace kinetis {
     public:
         ForwardRenderPass(NS::SharedPtr<MTK::View> view);
         const std::string label = "Forward Render Pass";
-        /**
-         *      Add the following:
-         *      ShadowTexture
-         *      RP Descriptor
-         *      Pipeline state
-         */
-        void draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) override;
+        void draw(MTL::CommandBuffer *commandBuffer);
+        void draw(MTL::CommandBuffer *commandBuffer, Scene &scene, Uniforms &uniforms, Params &params) override;
         void resize(MTK::View *view, CGSize size) override {};
 
+    private:
+        NS::SharedPtr<MTL::RenderPipelineState> _pipelineState;
+        NS::SharedPtr<MTL::DepthStencilState> _depthStencilState;
+        NS::SharedPtr<MTL::Buffer> _vertexBuffer;
     };
 } // kinetis

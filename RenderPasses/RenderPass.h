@@ -6,7 +6,7 @@
 
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
-
+#include <string>
 
 // TODO: Remove forward declarations once created.
 class Scene;
