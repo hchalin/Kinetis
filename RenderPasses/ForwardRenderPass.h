@@ -17,7 +17,7 @@ namespace kinetis {
          *      RP Descriptor
          *      Pipeline state
          */
-        void draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) override{};
+        void draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) override;
         void resize(MTK::View *view, CGSize size) override {};
 
     };

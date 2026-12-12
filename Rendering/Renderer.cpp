@@ -9,9 +9,11 @@ namespace kinetis {
                                                _commandQueue(NS::TransferPtr(_pDevice->newCommandQueue())),
                                                _forwardRenderPass(view)
     {
+
     }
 
     Renderer::~Renderer() {
+
     }
 
     void Renderer::draw(MTK::View *pView) {

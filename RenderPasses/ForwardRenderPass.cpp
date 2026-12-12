@@ -6,8 +6,13 @@
 
 namespace kinetis {
     ForwardRenderPass::ForwardRenderPass(NS::SharedPtr<MTK::View> view): RenderPass(view) {
-        // TODO fix the view initialization
 
     }
+
+
+
+    void ForwardRenderPass::draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) {
+
+    };
 
 } // kinetis
