@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Kinetis LANGUAGES CXX OBJCXX)
+project(Kinetis LANGUAGES CXX)
 
 if(NOT APPLE)
     message(FATAL_ERROR "Kinetis requires macOS and Apple Metal frameworks.")
@@ -107,6 +107,7 @@ target_compile_definitions(Kinetis PRIVATE
 
 target_include_directories(Kinetis PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/Backend/metal-cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/Backend/LearnMetalCPP/metal-cpp-extensions
 )
 
 

@@ -4,42 +4,40 @@
 
 #include "Renderer.h"
 
+#include <stdexcept>
+
 namespace kinetis {
-    Renderer::Renderer(MTL::Device *pDevice,NS::SharedPtr<MTK::View> view) : _pDevice(pDevice),
-                                               _commandQueue(NS::TransferPtr(_pDevice->newCommandQueue())),
-                                               _forwardRenderPass(view)
-    {
-
+    Renderer::Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view)
+        : _pDevice(pDevice),
+          _commandQueue(NS::TransferPtr(pDevice ? pDevice->newCommandQueue() : nullptr)),
+          _forwardRenderPass(view) {
+        if (!_pDevice) {
+            throw std::invalid_argument("Renderer requires a Metal device.");
+        }
+        if (!_commandQueue) {
+            throw std::runtime_error("Unable to create the Metal command queue.");
+        }
     }
 
-    Renderer::~Renderer() {
-
-    }
+    Renderer::~Renderer() = default;
 
     void Renderer::draw(MTK::View *pView) {
-        //* Auto Release Pool, no need to call release()
+        if (!pView) {
+            return;
+        }
+
         auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
 
-        //* Get the current render pass from view
-        auto *renderPass = pView->currentRenderPassDescriptor();
-        if (!renderPass) return;
-
         auto *drawable = pView->currentDrawable();
-        if (!drawable) return;
-
-        //* Command Buffer
+        if (!drawable) {
+            return;
+        }
         auto *commandBuffer = _commandQueue->commandBuffer();
-        if (!commandBuffer) return;
+        if (!commandBuffer) {
+            return;
+        }
 
-        auto *pEncoder = commandBuffer->renderCommandEncoder(renderPass);
-        if (!pEncoder) return;
-
-        //* Encode Commands
-
-        //* Stop Encodeing
-        pEncoder->endEncoding();
-
-        //* Present and Commit
+        _forwardRenderPass.draw(commandBuffer);
         commandBuffer->presentDrawable(drawable);
         commandBuffer->commit();
     }
