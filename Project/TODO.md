@@ -18,15 +18,15 @@
 
 ### Shader System
 - [x] Configure CMake shader compilation
-- [x] Verify generated Kinetis.metallib
-- [x] Load metallib using MTL::Device::newLibrary()
-- [x] Retrieve vertex and fragment functions
-- [x] Implement shader loading error handling
+- [ ] Verify generated Kinetis.metallib
+- [ ] Load metallib using MTL::Device::newLibrary()
+- [ ] Retrieve vertex and fragment functions
+- [ ] Implement shader loading error handling
 
 ### Geometry and GPU Data
 - [ ] Define vertex structure (position, normal, UV)
 - [ ] Create basic cube geometry (a Primitive class would be nice)
-- [x] Create a vertex buffer (temporary forward-pass triangle)
+- [ ] Create a vertex buffer
 - [ ] Create an index buffer
 - [ ] Define shared CPU/GPU uniforms
 - [ ] Define Params for shaders customization (light count, exposure, etc...)
@@ -40,9 +40,9 @@
 - [ ] Create a ShaderPass class
 - [x] Create a GBufferPass class
 - [x] Create a LightingPass class
-- [x] Define render pass initialization
+- [ ] Define render pass initialization
 - [ ] Establish resource ownership
-- [x] Connect passes to Renderer
+- [ ] Connect passes to Renderer
 - [ ] Forward drawable size changes to passes
 - [ ] Decide G-buffer attachment formats
 

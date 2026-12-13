@@ -17,10 +17,12 @@ namespace kinetis {
     }
 
     void Renderer::draw(MTK::View *pView) {
-        if (!pView) return;
-
         //* Auto Release Pool, no need to call release()
         auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
+
+        //* Get the current render pass from view
+        auto *renderPass = pView->currentRenderPassDescriptor();
+        if (!renderPass) return;
 
         auto *drawable = pView->currentDrawable();
         if (!drawable) return;
@@ -29,7 +31,13 @@ namespace kinetis {
         auto *commandBuffer = _commandQueue->commandBuffer();
         if (!commandBuffer) return;
 
-        _forwardRenderPass.draw(commandBuffer);
+        auto *pEncoder = commandBuffer->renderCommandEncoder(renderPass);
+        if (!pEncoder) return;
+
+        //* Encode Commands
+
+        //* Stop Encodeing
+        pEncoder->endEncoding();
 
         //* Present and Commit
         commandBuffer->presentDrawable(drawable);
