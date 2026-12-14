@@ -9,6 +9,7 @@
 #include <span>
 
 #include "RenderItem.h"
+#include "Transform.h"
 #include "RenderPasses/ForwardRenderPass.h"
 
 namespace kinetis {
@@ -18,7 +19,8 @@ namespace kinetis {
 
         ~Renderer();
 
-        void draw(MTK::View *pView, std::span<const RenderItem> items);
+        void draw(MTK::View *pView, std::span<const RenderItem> items,
+                  const Matrix4x4 &viewProjection);
 
     private:
         MTL::Device *_pDevice;

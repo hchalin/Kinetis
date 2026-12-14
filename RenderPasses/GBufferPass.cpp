@@ -15,7 +15,8 @@ void GBufferPass::resize(MTK::View* view, CGSize size) {
 
 }
 
-void GBufferPass::draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item) {
+void GBufferPass::draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item,
+                       const Matrix4x4& viewProjection) {
 
 }
 

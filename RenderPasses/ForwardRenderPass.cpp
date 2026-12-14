@@ -8,7 +8,6 @@
 
 #include <array>
 #include <cstddef>
-#include <cmath>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
@@ -35,74 +34,6 @@ namespace kinetis {
             3, 2, 6, 3, 6, 7,
             4, 5, 1, 4, 1, 0,
         }};
-
-        struct Vector3 {
-            float x;
-            float y;
-            float z;
-        };
-
-        Vector3 subtract(Vector3 lhs, Vector3 rhs) {
-            return {lhs.x - rhs.x, lhs.y - rhs.y, lhs.z - rhs.z};
-        }
-
-        Vector3 cross(Vector3 lhs, Vector3 rhs) {
-            return {
-                lhs.y * rhs.z - lhs.z * rhs.y,
-                lhs.z * rhs.x - lhs.x * rhs.z,
-                lhs.x * rhs.y - lhs.y * rhs.x,
-            };
-        }
-
-        float dot(Vector3 lhs, Vector3 rhs) {
-            return lhs.x * rhs.x + lhs.y * rhs.y + lhs.z * rhs.z;
-        }
-
-        Vector3 normalize(Vector3 value) {
-            const auto length = std::sqrt(dot(value, value));
-            return {value.x / length, value.y / length, value.z / length};
-        }
-
-        Matrix4x4 makeViewProjection(CGSize drawableSize) {
-            if (drawableSize.width <= 0.0 || drawableSize.height <= 0.0) {
-                return {};
-            }
-
-            const Vector3 eye{3.8F, -5.0F, 3.0F};
-            const auto forward = normalize(subtract({0.0F, 0.0F, 0.0F}, eye));
-            const auto right = normalize(cross(forward, {0.0F, 0.0F, 1.0F}));
-            const auto up = cross(right, forward);
-
-            Matrix4x4 view{};
-            view.columns[0][0] = right.x;
-            view.columns[0][1] = up.x;
-            view.columns[0][2] = -forward.x;
-            view.columns[1][0] = right.y;
-            view.columns[1][1] = up.y;
-            view.columns[1][2] = -forward.y;
-            view.columns[2][0] = right.z;
-            view.columns[2][1] = up.z;
-            view.columns[2][2] = -forward.z;
-            view.columns[3][0] = -dot(right, eye);
-            view.columns[3][1] = -dot(up, eye);
-            view.columns[3][2] = dot(forward, eye);
-            view.columns[3][3] = 1.0F;
-
-            constexpr float nearPlane = 0.1F;
-            constexpr float farPlane = 100.0F;
-            constexpr float fieldOfView = 1.0471975512F;
-            const auto aspect = static_cast<float>(drawableSize.width / drawableSize.height);
-            const auto scale = 1.0F / std::tan(fieldOfView * 0.5F);
-            Matrix4x4 projection{};
-            projection.columns[0][0] = scale / aspect;
-            projection.columns[1][1] = scale;
-            projection.columns[2][2] = farPlane / (nearPlane - farPlane);
-            projection.columns[2][3] = -1.0F;
-            projection.columns[3][2] =
-                (nearPlane * farPlane) / (nearPlane - farPlane);
-
-            return multiply(projection, view);
-        }
 
         std::string metalErrorDetails(const char *operation, NS::Error *error) {
             std::string details = operation;
@@ -247,12 +178,12 @@ namespace kinetis {
         depthAttachment->setClearDepth(1.0);
     }
 
-    void ForwardRenderPass::draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item) {
+    void ForwardRenderPass::draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item,
+                                 const Matrix4x4 &viewProjection) {
         encoder->setRenderPipelineState(_pipelineState.get());
         encoder->setDepthStencilState(_depthStencilState.get());
         encoder->setCullMode(MTL::CullMode::CullModeNone);
         encoder->setVertexBuffer(_vertexBuffer.get(), 0, 0);
-        const auto viewProjection = makeViewProjection(_view->drawableSize());
         const auto modelViewProjection = multiply(viewProjection, item.modelTransform);
         encoder->setVertexBytes(&modelViewProjection, sizeof(modelViewProjection), 1);
         encoder->setFragmentBytes(&item.color, sizeof(item.color), 0);

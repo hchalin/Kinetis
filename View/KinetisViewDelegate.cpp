@@ -12,6 +12,11 @@ namespace kinetis {
         : MTK::ViewDelegate(),
           _pRenderer(std::make_unique<Renderer>(pDevice, view)),
           _simulation(sim), _scheduler(sim) {
+        const auto drawableSize = view->drawableSize();
+        if (drawableSize.width > 0.0 && drawableSize.height > 0.0) {
+            _camera.setAspectRatio(
+                static_cast<float>(drawableSize.width / drawableSize.height));
+        }
         _simulation.initializeDemoScene();
     }
 
@@ -19,6 +24,9 @@ namespace kinetis {
     }
 
     void KinetisViewDelegate::drawableSizeWillChange(MTK::View *pView, CGSize size) {
+        if (size.width > 0.0 && size.height > 0.0) {
+            _camera.setAspectRatio(static_cast<float>(size.width / size.height));
+        }
     }
 
     void KinetisViewDelegate::drawInMTKView(MTK::View *pView) {
@@ -47,6 +55,12 @@ namespace kinetis {
             RenderItem{cubeTransform, {0.9F, 0.15F, 0.1F, 1.0F}},
             RenderItem{floorTransform, {0.2F, 0.65F, 0.3F, 1.0F}},
         };
-        _pRenderer->draw(pView, items);
+        const auto drawableSize = pView->drawableSize();
+        if (drawableSize.width > 0.0 && drawableSize.height > 0.0) {
+            _camera.setAspectRatio(
+                static_cast<float>(drawableSize.width / drawableSize.height));
+        }
+        const auto viewProjection = _camera.viewProjectionMatrix();
+        _pRenderer->draw(pView, items, viewProjection);
     }
 }

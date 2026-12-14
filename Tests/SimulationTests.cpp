@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 #include "Simulation/Simulation.h"
 #include "View/Scheduler.h"
+#include "Rendering/Camera.h"
 #include "Rendering/Transform.h"
 /**
  *  Test that the simulation advances the correct amount of time
@@ -137,4 +138,47 @@ TEST(TransformTest, MatrixMultiplicationComposesModelTranslation) {
     const auto mvp = kinetis::multiply(viewProjection, model);
 
     EXPECT_FLOAT_EQ(mvp.columns[3][0], 7.0F);
+}
+
+TEST(CameraTest, ViewMatrixMapsCameraPositionToOrigin) {
+    const kinetis::Camera camera(
+        {3.8F, -5.0F, 3.0F}, {0.0F, 0.0F, 0.0F}, {0.0F, 0.0F, 1.0F});
+    const auto view = camera.viewMatrix();
+    const auto position = kinetis::Vector3{3.8F, -5.0F, 3.0F};
+
+    for (int row = 0; row < 3; ++row) {
+        const auto transformed = view.columns[0][row] * position.x +
+                                 view.columns[1][row] * position.y +
+                                 view.columns[2][row] * position.z +
+                                 view.columns[3][row];
+        EXPECT_NEAR(transformed, 0.0F, 1e-5F);
+    }
+}
+
+TEST(CameraTest, PerspectiveMapsNearAndFarPlanesToMetalDepthRange) {
+    constexpr float nearPlane = 0.1F;
+    constexpr float farPlane = 100.0F;
+    const auto projection = kinetis::makePerspectiveMatrix(
+        1.0471975512F, 16.0F / 9.0F, nearPlane, farPlane);
+
+    const auto depthForViewZ = [&projection](float viewZ) {
+        const auto clipZ = projection.columns[2][2] * viewZ + projection.columns[3][2];
+        const auto clipW = projection.columns[2][3] * viewZ;
+        return clipZ / clipW;
+    };
+
+    EXPECT_NEAR(depthForViewZ(-nearPlane), 0.0F, 1e-5F);
+    EXPECT_NEAR(depthForViewZ(-farPlane), 1.0F, 1e-5F);
+}
+
+TEST(CameraTest, DrawableAspectRatioUpdatesProjection) {
+    kinetis::Camera camera;
+    const auto initialProjection = camera.projectionMatrix();
+
+    camera.setAspectRatio(2.0F);
+    const auto resizedProjection = camera.projectionMatrix();
+
+    EXPECT_NE(initialProjection.columns[0][0], resizedProjection.columns[0][0]);
+    EXPECT_NEAR(resizedProjection.columns[0][0] * 2.0F,
+                resizedProjection.columns[1][1], 1e-6F);
 }

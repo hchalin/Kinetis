@@ -30,6 +30,8 @@ add_executable(Kinetis
         Backend/MetalCppImplementation.cpp
         Rendering/Renderer.cpp
         Rendering/Renderer.h
+        Rendering/Camera.cpp
+        Rendering/Camera.h
         Rendering/Transform.cpp
         Rendering/Transform.h
         # Remove for now until we finish forward render pass
@@ -80,6 +82,7 @@ target_link_libraries(KinetisPhysicsTest PRIVATE
 add_executable(KinetisUnitTests
         Tests/SimulationTests.cpp
         View/Scheduler.cpp
+        Rendering/Camera.cpp
         Rendering/Transform.cpp
 )
 

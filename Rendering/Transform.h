@@ -18,7 +18,15 @@ namespace kinetis {
         float columns[4][4]{};
     };
 
+    Vector3 subtract(Vector3 lhs, Vector3 rhs);
+    float dot(Vector3 lhs, Vector3 rhs);
+    Vector3 cross(Vector3 lhs, Vector3 rhs);
+    Vector3 normalize(Vector3 value);
+
     Matrix4x4 identityMatrix();
     Matrix4x4 multiply(const Matrix4x4 &lhs, const Matrix4x4 &rhs);
+    Matrix4x4 makeLookAtMatrix(Vector3 position, Vector3 target, Vector3 worldUp);
+    Matrix4x4 makePerspectiveMatrix(float fieldOfViewRadians, float aspectRatio,
+                                    float nearPlane, float farPlane);
     Matrix4x4 makeModelMatrix(Vector3 position, Quaternion orientation, Vector3 scale = {1.0F, 1.0F, 1.0F});
 }

@@ -10,6 +10,7 @@
 // File includes
 #include "Scheduler.h"
 #include "MetalKit/MTKView.hpp"
+#include "../Rendering/Camera.h"
 #include "../Rendering/Renderer.h"
 #include "Simulation/Simulation.h"
 
@@ -27,6 +28,7 @@ public:
 private:
     std::unique_ptr<Renderer> _pRenderer;
     kinetis::Simulation& _simulation;
+    Camera _camera;
 
     // This schedular is in charge of controlling the render loop between the physics and render engine
     kinetis::Scheduler _scheduler;

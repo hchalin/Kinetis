@@ -19,7 +19,8 @@ void LightingPass::resize(MTK::View* view, CGSize size) {
 }
 
 
-void LightingPass::draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item) {
+void LightingPass::draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item,
+                        const Matrix4x4& viewProjection) {
 
 }
 
