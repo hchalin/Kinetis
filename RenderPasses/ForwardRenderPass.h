@@ -5,6 +5,7 @@
 #pragma once
 
 #include "RenderPass.h"
+#include "../Rendering/Transform.h"
 
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
@@ -17,11 +18,17 @@ namespace kinetis {
          *      RP Descriptor
          *      Pipeline state
          */
-        void draw(MTL::RenderCommandEncoder *encoder) override;
-        void resize(MTK::View *view, CGSize size) override {};
+        void draw(MTL::RenderCommandEncoder *encoder, const Matrix4x4 &modelTransform) override;
+        void resize(MTK::View *view, CGSize size) override;
+        void configureRenderPass(MTL::RenderPassDescriptor *descriptor) override;
 
     private:
         NS::SharedPtr<MTL::RenderPipelineState> _pipelineState;
         NS::SharedPtr<MTL::Buffer> _vertexBuffer;
+        NS::SharedPtr<MTL::Buffer> _indexBuffer;
+        NS::SharedPtr<MTL::Texture> _depthTexture;
+        NS::SharedPtr<MTL::DepthStencilState> _depthStencilState;
+        NS::UInteger _depthWidth = 0;
+        NS::UInteger _depthHeight = 0;
     };
 } // kinetis

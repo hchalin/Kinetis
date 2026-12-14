@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 #include "Simulation/Simulation.h"
 #include "View/Scheduler.h"
+#include "Rendering/Transform.h"
 /**
  *  Test that the simulation advances the correct amount of time
  *  Simulation Time: 1.0s
@@ -73,4 +74,44 @@ TEST(SchedulerTest, MultipleStepsForLongFrame) {
     std::cout << "Frame duration: " << frameTime * 1000.0 << " ms\n"
               << "Steps executed: " << steps << '\n'
               << "Simulated time: " << simTime << " s\n";
+}
+
+TEST(SimulationTest, DemoCubeFallsAndCollidesWithFloor) {
+    kinetis::Simulation sim;
+    sim.initializeDemoScene();
+
+    constexpr double initialHeight = 3.0;
+    EXPECT_DOUBLE_EQ(sim.fallingBody().GetPos().z(), initialHeight);
+
+    constexpr int steps = 240;
+    constexpr double dt = 1.0 / 120.0;
+    for (int step = 0; step < steps; ++step) {
+        sim.step(dt);
+    }
+
+    const auto finalHeight = sim.fallingBody().GetPos().z();
+    EXPECT_LT(finalHeight, initialHeight);
+    EXPECT_GT(finalHeight, 0.35);
+    EXPECT_LT(finalHeight, 0.75);
+}
+
+TEST(TransformTest, PositionBecomesModelTranslation) {
+    const auto model = kinetis::makeModelMatrix(
+        {2.0F, -3.0F, 4.0F}, {1.0F, 0.0F, 0.0F, 0.0F});
+
+    EXPECT_FLOAT_EQ(model.columns[3][0], 2.0F);
+    EXPECT_FLOAT_EQ(model.columns[3][1], -3.0F);
+    EXPECT_FLOAT_EQ(model.columns[3][2], 4.0F);
+    EXPECT_FLOAT_EQ(model.columns[3][3], 1.0F);
+}
+
+TEST(TransformTest, QuaternionProducesExpectedRotation) {
+    constexpr float halfSqrt2 = 0.70710678118F;
+    const auto model = kinetis::makeModelMatrix(
+        {0.0F, 0.0F, 0.0F}, {halfSqrt2, 0.0F, 0.0F, halfSqrt2});
+
+    EXPECT_NEAR(model.columns[0][0], 0.0F, 1e-5F);
+    EXPECT_NEAR(model.columns[0][1], 1.0F, 1e-5F);
+    EXPECT_NEAR(model.columns[1][0], -1.0F, 1e-5F);
+    EXPECT_NEAR(model.columns[1][1], 0.0F, 1e-5F);
 }

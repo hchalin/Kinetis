@@ -6,6 +6,7 @@
 
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
+#include "Transform.h"
 
 #include "RenderPasses/ForwardRenderPass.h"
 
@@ -16,7 +17,7 @@ namespace kinetis {
 
         ~Renderer();
 
-        void draw(MTK::View *pView);
+        void draw(MTK::View *pView, const Matrix4x4 &modelTransform);
 
     private:
         MTL::Device *_pDevice;

@@ -16,13 +16,18 @@ namespace kinetis {
 
     }
 
-    void Renderer::draw(MTK::View *pView) {
+    void Renderer::draw(MTK::View *pView, const Matrix4x4 &modelTransform) {
         //* Auto Release Pool, no need to call release()
         auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
 
         //* Get the current render pass from view
+        const auto drawableSize = pView->drawableSize();
+        if (drawableSize.width <= 0.0 || drawableSize.height <= 0.0) return;
+
+        _forwardRenderPass.resize(pView, drawableSize);
         auto *renderPass = pView->currentRenderPassDescriptor();
         if (!renderPass) return;
+        _forwardRenderPass.configureRenderPass(renderPass);
 
         auto *drawable = pView->currentDrawable();
         if (!drawable) return;
@@ -35,7 +40,7 @@ namespace kinetis {
         if (!pEncoder) return;
 
         //* Encode Commands
-        _forwardRenderPass.draw(pEncoder);
+        _forwardRenderPass.draw(pEncoder, modelTransform);
 
         //* Stop Encoding
         pEncoder->endEncoding();

@@ -3,7 +3,7 @@
 using namespace metal;
 
 struct VertexIn{
-    float4 position [[attribute(0)]];
+    float3 position [[attribute(0)]];
 };
 
 struct VertexOut{
@@ -11,9 +11,11 @@ struct VertexOut{
 };
 
 [[host_name("Kinetis_Vertex")]]
-vertex VertexOut vertexMain(VertexIn in [[stage_in]]){
+vertex VertexOut vertexMain(
+    VertexIn in [[stage_in]],
+    constant float4x4& modelViewProjection [[buffer(1)]]) {
     VertexOut out;
-    out.position = in.position;
+    out.position = modelViewProjection * float4(in.position, 1.0);
     return out;
 
 }
@@ -22,4 +24,3 @@ vertex VertexOut vertexMain(VertexIn in [[stage_in]]){
 fragment float4 fragmentMain() {
     return float4(1.0, 0, 0, 1.0);
 }
-

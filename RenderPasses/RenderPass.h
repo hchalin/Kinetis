@@ -6,6 +6,7 @@
 
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
+#include "../Rendering/Transform.h"
 
 
 /**
@@ -21,7 +22,9 @@ namespace kinetis {
 
         virtual void resize(MTK::View *view, CGSize size) = 0;
 
-        virtual void draw(MTL::RenderCommandEncoder *encoder) = 0;
+        virtual void configureRenderPass(MTL::RenderPassDescriptor *descriptor) {}
+
+        virtual void draw(MTL::RenderCommandEncoder *encoder, const Matrix4x4 &modelTransform) = 0;
 
     private:
 

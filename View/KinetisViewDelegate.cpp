@@ -10,6 +10,7 @@ namespace kinetis {
         : MTK::ViewDelegate(),
           _pRenderer(std::make_unique<Renderer>(pDevice, view)),
           _simulation(sim), _scheduler(sim) {
+        _simulation.initializeDemoScene();
     }
 
     KinetisViewDelegate::~KinetisViewDelegate() {
@@ -21,6 +22,14 @@ namespace kinetis {
     void KinetisViewDelegate::drawInMTKView(MTK::View *pView) {
         _scheduler.timeStep();
 
-        _pRenderer->draw(pView);
+        const auto &body = _simulation.fallingBody();
+        const auto &position = body.GetPos();
+        const auto &orientation = body.GetRot();
+        const auto modelTransform = makeModelMatrix(
+            {static_cast<float>(position.x()), static_cast<float>(position.y()),
+             static_cast<float>(position.z())},
+            {static_cast<float>(orientation.e0()), static_cast<float>(orientation.e1()),
+             static_cast<float>(orientation.e2()), static_cast<float>(orientation.e3())});
+        _pRenderer->draw(pView, modelTransform);
     }
 }
