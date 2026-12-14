@@ -11,7 +11,7 @@ class LightingPass final : public RenderPass{
 public:
     explicit LightingPass(MTK::View& view);
 
-    void draw(MTL::RenderCommandEncoder* encoder) override;
+    void draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item) override;
     void resize(MTK::View* view, CGSize size) override;
 
 private:

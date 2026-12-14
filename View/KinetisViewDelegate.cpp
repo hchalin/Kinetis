@@ -5,6 +5,8 @@
 
 #include "KinetisViewDelegate.h"
 
+#include <array>
+
 namespace kinetis {
     KinetisViewDelegate::KinetisViewDelegate(MTL::Device *pDevice, Simulation &sim, NS::SharedPtr<MTK::View> view)
         : MTK::ViewDelegate(),
@@ -25,11 +27,26 @@ namespace kinetis {
         const auto &body = _simulation.fallingBody();
         const auto &position = body.GetPos();
         const auto &orientation = body.GetRot();
-        const auto modelTransform = makeModelMatrix(
+        const auto cubeTransform = makeModelMatrix(
             {static_cast<float>(position.x()), static_cast<float>(position.y()),
              static_cast<float>(position.z())},
             {static_cast<float>(orientation.e0()), static_cast<float>(orientation.e1()),
              static_cast<float>(orientation.e2()), static_cast<float>(orientation.e3())});
-        _pRenderer->draw(pView, modelTransform);
+        const auto &floor = _simulation.floorBody();
+        const auto &floorPosition = floor.GetPos();
+        const auto &floorOrientation = floor.GetRot();
+        const auto &floorDimensions = _simulation.floorDimensions();
+        const auto floorTransform = makeModelMatrix(
+            {static_cast<float>(floorPosition.x()), static_cast<float>(floorPosition.y()),
+             static_cast<float>(floorPosition.z())},
+            {static_cast<float>(floorOrientation.e0()), static_cast<float>(floorOrientation.e1()),
+             static_cast<float>(floorOrientation.e2()), static_cast<float>(floorOrientation.e3())},
+            {static_cast<float>(floorDimensions.x()), static_cast<float>(floorDimensions.y()),
+             static_cast<float>(floorDimensions.z())});
+        const std::array items{
+            RenderItem{cubeTransform, {0.9F, 0.15F, 0.1F, 1.0F}},
+            RenderItem{floorTransform, {0.2F, 0.65F, 0.3F, 1.0F}},
+        };
+        _pRenderer->draw(pView, items);
     }
 }

@@ -33,17 +33,35 @@ namespace kinetis {
 
         _systemNCS.SetCollisionSystemType(chrono::ChCollisionSystem::Type::BULLET);
 
+        // Shared blank physical material
         auto material = std::make_shared<chrono::ChContactMaterialNSC>();
+        /*
+         *  Floor
+         */
         _floorBody = std::make_shared<chrono::ChBodyEasyBox>(
-            20.0, 20.0, 0.5, 1000.0, false, true, material);
+            _floorDimensions.x(), _floorDimensions.y(), _floorDimensions.z(),
+            1000.0, false, true, material);
         _floorBody->SetPos({0.0, 0.0, -0.25});
         _floorBody->SetFixed(true);
         _systemNCS.AddBody(_floorBody);
 
+        /*
+         *  Box - Defined in kinetis renderer
+         */
         _fallingBody = std::make_shared<chrono::ChBodyEasyBox>(
             1.0, 1.0, 1.0, 1000.0, false, true, material);
-        _fallingBody->SetPos({0.0, 0.0, 3.0});
+        _fallingBody->SetPos({-0.5, 0.0, 8.0});
+        _fallingBody->SetFixed(false);
         _systemNCS.AddBody(_fallingBody);
+
+        /*
+         *  Box - Not defined in kinetis renderer
+         */
+        _fallingBody2 = std::make_shared<chrono::ChBodyEasyBox>(
+            1.0, 1.0, 1.0, 1000.0, false, true, material);
+        _fallingBody2->SetPos({0.0, 0.0, 4.0});
+        _fallingBody2->SetFixed(false);
+        _systemNCS.AddBody(_fallingBody2);
     }
 
     const chrono::ChBody &Simulation::fallingBody() const {
@@ -51,6 +69,17 @@ namespace kinetis {
             throw std::logic_error("The demo rigid body has not been initialized.");
         }
         return *_fallingBody;
+    }
+
+    const chrono::ChBody &Simulation::floorBody() const {
+        if (!_floorBody) {
+            throw std::logic_error("The demo floor has not been initialized.");
+        }
+        return *_floorBody;
+    }
+
+    const chrono::ChVector3d &Simulation::floorDimensions() const {
+        return _floorDimensions;
     }
 
     double Simulation::getSimTime() const {

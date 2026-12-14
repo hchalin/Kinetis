@@ -19,5 +19,6 @@ namespace kinetis {
     };
 
     Matrix4x4 identityMatrix();
-    Matrix4x4 makeModelMatrix(Vector3 position, Quaternion orientation);
+    Matrix4x4 multiply(const Matrix4x4 &lhs, const Matrix4x4 &rhs);
+    Matrix4x4 makeModelMatrix(Vector3 position, Quaternion orientation, Vector3 scale = {1.0F, 1.0F, 1.0F});
 }

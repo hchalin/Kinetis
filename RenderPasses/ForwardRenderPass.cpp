@@ -63,19 +63,6 @@ namespace kinetis {
             return {value.x / length, value.y / length, value.z / length};
         }
 
-        Matrix4x4 multiply(const Matrix4x4 &lhs, const Matrix4x4 &rhs) {
-            Matrix4x4 result{};
-            for (std::size_t column = 0; column < 4; ++column) {
-                for (std::size_t row = 0; row < 4; ++row) {
-                    for (std::size_t inner = 0; inner < 4; ++inner) {
-                        result.columns[column][row] +=
-                            lhs.columns[inner][row] * rhs.columns[column][inner];
-                    }
-                }
-            }
-            return result;
-        }
-
         Matrix4x4 makeViewProjection(CGSize drawableSize) {
             if (drawableSize.width <= 0.0 || drawableSize.height <= 0.0) {
                 return {};
@@ -260,14 +247,15 @@ namespace kinetis {
         depthAttachment->setClearDepth(1.0);
     }
 
-    void ForwardRenderPass::draw(MTL::RenderCommandEncoder *encoder, const Matrix4x4 &modelTransform) {
+    void ForwardRenderPass::draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item) {
         encoder->setRenderPipelineState(_pipelineState.get());
         encoder->setDepthStencilState(_depthStencilState.get());
         encoder->setCullMode(MTL::CullMode::CullModeNone);
         encoder->setVertexBuffer(_vertexBuffer.get(), 0, 0);
         const auto viewProjection = makeViewProjection(_view->drawableSize());
-        const auto modelViewProjection = multiply(viewProjection, modelTransform);
+        const auto modelViewProjection = multiply(viewProjection, item.modelTransform);
         encoder->setVertexBytes(&modelViewProjection, sizeof(modelViewProjection), 1);
+        encoder->setFragmentBytes(&item.color, sizeof(item.color), 0);
         encoder->drawIndexedPrimitives(
             MTL::PrimitiveType::PrimitiveTypeTriangle,
             static_cast<NS::UInteger>(cubeIndices.size()),

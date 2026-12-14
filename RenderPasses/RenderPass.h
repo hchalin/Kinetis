@@ -6,7 +6,7 @@
 
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
-#include "../Rendering/Transform.h"
+#include "../Rendering/RenderItem.h"
 
 
 /**
@@ -24,7 +24,7 @@ namespace kinetis {
 
         virtual void configureRenderPass(MTL::RenderPassDescriptor *descriptor) {}
 
-        virtual void draw(MTL::RenderCommandEncoder *encoder, const Matrix4x4 &modelTransform) = 0;
+        virtual void draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item) = 0;
 
     private:
 

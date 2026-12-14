@@ -5,7 +5,7 @@
 #pragma once
 
 #include "RenderPass.h"
-#include "../Rendering/Transform.h"
+#include "../Rendering/RenderItem.h"
 
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
@@ -18,7 +18,7 @@ namespace kinetis {
          *      RP Descriptor
          *      Pipeline state
          */
-        void draw(MTL::RenderCommandEncoder *encoder, const Matrix4x4 &modelTransform) override;
+        void draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item) override;
         void resize(MTK::View *view, CGSize size) override;
         void configureRenderPass(MTL::RenderPassDescriptor *descriptor) override;
 

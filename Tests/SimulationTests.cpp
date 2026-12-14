@@ -82,6 +82,10 @@ TEST(SimulationTest, DemoCubeFallsAndCollidesWithFloor) {
 
     constexpr double initialHeight = 3.0;
     EXPECT_DOUBLE_EQ(sim.fallingBody().GetPos().z(), initialHeight);
+    EXPECT_DOUBLE_EQ(sim.floorBody().GetPos().z(), -0.25);
+    EXPECT_DOUBLE_EQ(sim.floorDimensions().x(), 20.0);
+    EXPECT_DOUBLE_EQ(sim.floorDimensions().y(), 20.0);
+    EXPECT_DOUBLE_EQ(sim.floorDimensions().z(), 0.5);
 
     constexpr int steps = 240;
     constexpr double dt = 1.0 / 120.0;
@@ -114,4 +118,23 @@ TEST(TransformTest, QuaternionProducesExpectedRotation) {
     EXPECT_NEAR(model.columns[0][1], 1.0F, 1e-5F);
     EXPECT_NEAR(model.columns[1][0], -1.0F, 1e-5F);
     EXPECT_NEAR(model.columns[1][1], 0.0F, 1e-5F);
+}
+
+TEST(TransformTest, ScaleIsAppliedIndependentlyToModelAxes) {
+    const auto model = kinetis::makeModelMatrix(
+        {0.0F, 0.0F, 0.0F}, {1.0F, 0.0F, 0.0F, 0.0F}, {20.0F, 20.0F, 0.5F});
+
+    EXPECT_FLOAT_EQ(model.columns[0][0], 20.0F);
+    EXPECT_FLOAT_EQ(model.columns[1][1], 20.0F);
+    EXPECT_FLOAT_EQ(model.columns[2][2], 0.5F);
+}
+
+TEST(TransformTest, MatrixMultiplicationComposesModelTranslation) {
+    auto viewProjection = kinetis::identityMatrix();
+    viewProjection.columns[3][0] = 5.0F;
+    const auto model = kinetis::makeModelMatrix(
+        {2.0F, 0.0F, 0.0F}, {1.0F, 0.0F, 0.0F, 0.0F});
+    const auto mvp = kinetis::multiply(viewProjection, model);
+
+    EXPECT_FLOAT_EQ(mvp.columns[3][0], 7.0F);
 }

@@ -13,7 +13,7 @@ namespace kinetis {
 class GBufferPass final :public RenderPass{
 public:
      explicit GBufferPass(MTK::View& view);
-     void draw(MTL::RenderCommandEncoder* encoder) override;
+     void draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item) override;
      /**
      * @brief Resizes the G-buffer render targets.
      *

@@ -23,12 +23,16 @@ namespace kinetis {
 
         void initializeDemoScene();
         const chrono::ChBody &fallingBody() const;
+        const chrono::ChBody &floorBody() const;
+        const chrono::ChVector3d &floorDimensions() const;
 
         double getSimTime() const;
 
     private:
         chrono::ChSystemNSC _systemNCS;
         std::shared_ptr<chrono::ChBody> _fallingBody;
+        std::shared_ptr<chrono::ChBody> _fallingBody2;
         std::shared_ptr<chrono::ChBody> _floorBody;
+        chrono::ChVector3d _floorDimensions{20.0, 20.0, 0.5};
     };
 };

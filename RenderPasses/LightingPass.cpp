@@ -19,7 +19,7 @@ void LightingPass::resize(MTK::View* view, CGSize size) {
 }
 
 
-void LightingPass::draw(MTL::RenderCommandEncoder* encoder) {
+void LightingPass::draw(MTL::RenderCommandEncoder* encoder, const RenderItem& item) {
 
 }
 

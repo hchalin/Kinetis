@@ -21,6 +21,6 @@ vertex VertexOut vertexMain(
 }
 
 [[host_name("Kinetis_Fragment")]]
-fragment float4 fragmentMain() {
-    return float4(1.0, 0, 0, 1.0);
+fragment float4 fragmentMain(constant float4& objectColor [[buffer(0)]]) {
+    return objectColor;
 }

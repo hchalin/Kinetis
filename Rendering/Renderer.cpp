@@ -16,7 +16,7 @@ namespace kinetis {
 
     }
 
-    void Renderer::draw(MTK::View *pView, const Matrix4x4 &modelTransform) {
+    void Renderer::draw(MTK::View *pView, std::span<const RenderItem> items) {
         //* Auto Release Pool, no need to call release()
         auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
 
@@ -40,7 +40,9 @@ namespace kinetis {
         if (!pEncoder) return;
 
         //* Encode Commands
-        _forwardRenderPass.draw(pEncoder, modelTransform);
+        for (const auto &item : items) {
+            _forwardRenderPass.draw(pEncoder, item);
+        }
 
         //* Stop Encoding
         pEncoder->endEncoding();
