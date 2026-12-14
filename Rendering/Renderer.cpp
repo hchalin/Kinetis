@@ -35,8 +35,9 @@ namespace kinetis {
         if (!pEncoder) return;
 
         //* Encode Commands
+        _forwardRenderPass.draw(pEncoder);
 
-        //* Stop Encodeing
+        //* Stop Encoding
         pEncoder->endEncoding();
 
         //* Present and Commit

@@ -17,8 +17,11 @@ namespace kinetis {
          *      RP Descriptor
          *      Pipeline state
          */
-        void draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) override;
+        void draw(MTL::RenderCommandEncoder *encoder) override;
         void resize(MTK::View *view, CGSize size) override {};
 
+    private:
+        NS::SharedPtr<MTL::RenderPipelineState> _pipelineState;
+        NS::SharedPtr<MTL::Buffer> _vertexBuffer;
     };
 } // kinetis

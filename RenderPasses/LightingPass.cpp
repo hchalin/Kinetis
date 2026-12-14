@@ -19,7 +19,7 @@ void LightingPass::resize(MTK::View* view, CGSize size) {
 }
 
 
-void LightingPass::draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) {
+void LightingPass::draw(MTL::RenderCommandEncoder* encoder) {
 
 }
 

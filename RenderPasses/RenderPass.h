@@ -8,11 +8,6 @@
 #include <MetalKit/MetalKit.hpp>
 
 
-// TODO: Remove forward declarations once created.
-class Scene;
-struct Uniforms;
-struct Params;
-
 /**
  * @class RenderPass
  * @brief Pure ABC, derive from this class when creating a new Render Pass
@@ -26,7 +21,7 @@ namespace kinetis {
 
         virtual void resize(MTK::View *view, CGSize size) = 0;
 
-        virtual void draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) = 0;
+        virtual void draw(MTL::RenderCommandEncoder *encoder) = 0;
 
     private:
 

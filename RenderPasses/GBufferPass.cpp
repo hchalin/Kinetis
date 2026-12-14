@@ -15,7 +15,7 @@ void GBufferPass::resize(MTK::View* view, CGSize size) {
 
 }
 
-void GBufferPass::draw(MTL::CommandBuffer *, Scene &scene, Uniforms &uniforms, Params &params) {
+void GBufferPass::draw(MTL::RenderCommandEncoder* encoder) {
 
 }
 
