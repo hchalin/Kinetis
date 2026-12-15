@@ -16,6 +16,9 @@ namespace kinetis {
 
         void setPosition(Vector3 position);
         void setLookAt(Vector3 target, Vector3 worldUp);
+
+        bool verifyFieldOfView(float field_of_view_radians);
+
         void setFieldOfView(float fieldOfViewRadians);
         void setAspectRatio(float aspectRatio);
         void setClipPlanes(float nearPlane, float farPlane);

@@ -1,6 +1,10 @@
 #include "Camera.h"
+# include <numbers>
+
+#include <stdexcept>
 
 namespace kinetis {
+    // TODO:: Clean up all the methods here that use a void static cast
     Camera::Camera(Vector3 position, Vector3 target, Vector3 worldUp,
                    float fieldOfViewRadians, float aspectRatio,
                    float nearPlane, float farPlane)
@@ -16,19 +20,21 @@ namespace kinetis {
     }
 
     void Camera::setPosition(Vector3 position) {
-        static_cast<void>(makeLookAtMatrix(position, _target, _worldUp));
+        if (position == _target) {
+            throw std::invalid_argument(
+           "Camera position cannot equal target"
+       );
+        }
         _position = position;
     }
 
     void Camera::setLookAt(Vector3 target, Vector3 worldUp) {
-        static_cast<void>(makeLookAtMatrix(_position, target, worldUp));
         _target = target;
         _worldUp = worldUp;
     }
 
     void Camera::setFieldOfView(float fieldOfViewRadians) {
-        static_cast<void>(makePerspectiveMatrix(
-            fieldOfViewRadians, _aspectRatio, _nearPlane, _farPlane));
+        verifyFieldOfView(fieldOfViewRadians);
         _fieldOfViewRadians = fieldOfViewRadians;
     }
 
@@ -57,4 +63,13 @@ namespace kinetis {
     Matrix4x4 Camera::viewProjectionMatrix() const {
         return multiply(projectionMatrix(), viewMatrix());
     }
+
+
+    // Helpers
+    bool Camera::verifyFieldOfView(float field_of_view_radians) {
+        // Field of view cannot be less than 0, and cannot greater than PI
+        return field_of_view_radians > 0.0f &&
+        field_of_view_radians < std::numbers::pi_v<float>;
+    }
+
 }
