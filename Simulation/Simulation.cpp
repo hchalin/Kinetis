@@ -70,6 +70,12 @@ namespace kinetis {
         }
         return *_fallingBody;
     }
+    const chrono::ChBody &Simulation::fallingBody2() const {
+        if (!_fallingBody2) {
+            throw std::logic_error("The demo rigid body has not been initialized.");
+        }
+        return *_fallingBody2;
+    }
 
     const chrono::ChBody &Simulation::floorBody() const {
         if (!_floorBody) {

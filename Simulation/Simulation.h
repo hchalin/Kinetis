@@ -23,6 +23,7 @@ namespace kinetis {
 
         void initializeDemoScene();
         const chrono::ChBody &fallingBody() const;
+        const chrono::ChBody &fallingBody2() const;
         const chrono::ChBody &floorBody() const;
         const chrono::ChVector3d &floorDimensions() const;
 
