@@ -32,7 +32,7 @@ namespace kinetis {
     void KinetisViewDelegate::drawInMTKView(MTK::View *pView) {
         _scheduler.timeStep();
 
-        //TODO: All of this should be pulled away from the view delegate
+        //TODO: All of this should be pulled away from the view delegate into a scene
         const auto &body = _simulation.fallingBody();
         const auto &body2 = _simulation.fallingBody2();
 
