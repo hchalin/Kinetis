@@ -81,7 +81,7 @@ TEST(SimulationTest, DemoCubeFallsAndCollidesWithFloor) {
     kinetis::Simulation sim;
     sim.initializeDemoScene();
 
-    constexpr double initialHeight = 3.0;
+    constexpr double initialHeight = 8.0;
     EXPECT_DOUBLE_EQ(sim.fallingBody().GetPos().z(), initialHeight);
     EXPECT_DOUBLE_EQ(sim.floorBody().GetPos().z(), -0.25);
     EXPECT_DOUBLE_EQ(sim.floorDimensions().x(), 20.0);

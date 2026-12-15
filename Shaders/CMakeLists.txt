@@ -17,7 +17,7 @@ set(SHADER_LIBRARY
 add_custom_command(
         OUTPUT "${SHADER_AIR}"
 
-        COMMAND xcrun -sdk macosx metal
+        COMMAND "${KINETIS_XCRUN_EXECUTABLE}" -sdk macosx metal
         -c "${SHADER_SOURCE}"
         -o "${SHADER_AIR}"
 
@@ -28,7 +28,7 @@ add_custom_command(
 add_custom_command(
         OUTPUT "${SHADER_LIBRARY}"
 
-        COMMAND xcrun -sdk macosx metallib
+        COMMAND "${KINETIS_XCRUN_EXECUTABLE}" -sdk macosx metallib
         "${SHADER_AIR}"
         -o "${SHADER_LIBRARY}"
 

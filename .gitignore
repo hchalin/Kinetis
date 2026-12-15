@@ -1,6 +1,7 @@
 # CMake build output
 /build/
 /cmake-build-*/
+/CMakeUserPresets.json
 
 # macOS and Xcode user-specific files
 .DS_Store
@@ -10,4 +11,3 @@
 
 # JetBrains IDE settings
 .idea/
-

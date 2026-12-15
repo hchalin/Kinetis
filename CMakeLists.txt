@@ -5,6 +5,36 @@ if(NOT APPLE)
     message(FATAL_ERROR "Kinetis requires macOS and Apple Metal frameworks.")
 endif()
 
+find_program(KINETIS_XCRUN_EXECUTABLE NAMES xcrun)
+if(NOT KINETIS_XCRUN_EXECUTABLE)
+    message(FATAL_ERROR
+        "Kinetis requires Apple's xcrun tool. Install Xcode or the Xcode Command Line Tools "
+        "and select an active developer directory with xcode-select.")
+endif()
+
+foreach(KINETIS_METAL_TOOL metal metallib)
+    execute_process(
+        COMMAND "${KINETIS_XCRUN_EXECUTABLE}" --find "${KINETIS_METAL_TOOL}"
+        RESULT_VARIABLE KINETIS_METAL_TOOL_RESULT
+        OUTPUT_QUIET
+        ERROR_VARIABLE KINETIS_METAL_TOOL_ERROR
+    )
+    if(NOT KINETIS_METAL_TOOL_RESULT EQUAL 0)
+        message(FATAL_ERROR
+            "Kinetis requires Apple's '${KINETIS_METAL_TOOL}' compiler tool. "
+            "Install/select an Xcode version with the macOS Metal toolchain. "
+            "xcrun reported: ${KINETIS_METAL_TOOL_ERROR}")
+    endif()
+endforeach()
+
+set(KINETIS_METAL_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Backend/metal-cpp")
+if(NOT EXISTS "${KINETIS_METAL_CPP_DIR}/Metal/Metal.hpp" OR
+   NOT EXISTS "${KINETIS_METAL_CPP_DIR}/MetalKit/MetalKit.hpp")
+    message(FATAL_ERROR
+        "The Metal-cpp submodule is missing or incomplete. Run "
+        "'git submodule update --init --recursive' from the repository root.")
+endif()
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -46,10 +76,19 @@ add_executable(Kinetis
         RenderPasses/ForwardRenderPass.h
 )
 
-# Chrono test
-find_package(Chrono REQUIRED CONFIG)
-message(STATUS "Chrono found at: ${Chrono_DIR}")
-message(STATUS "Chrono targets: ${CHRONO_TARGETS}")
+find_package(Chrono 10.0.0 EXACT QUIET CONFIG)
+if(NOT Chrono_FOUND)
+    message(FATAL_ERROR
+        "Project Chrono 10.0.0 was not found. Install that version and configure "
+        "Kinetis with -DChrono_DIR=/path/to/Chrono/cmake or add its install prefix "
+        "to CMAKE_PREFIX_PATH. See README.md for setup instructions.")
+endif()
+if(NOT TARGET Chrono::Chrono_core)
+    message(FATAL_ERROR
+        "The discovered Chrono package does not export Chrono::Chrono_core. "
+        "Kinetis requires the Chrono 10.0.0 core installation.")
+endif()
+message(STATUS "Chrono ${CHRONO_VERSION} found at: ${Chrono_DIR}")
 
 
 ########
@@ -65,7 +104,7 @@ target_include_directories(KinetisSimulation PUBLIC
 )
 
 target_link_libraries(KinetisSimulation PUBLIC
-    ${CHRONO_TARGETS}
+    Chrono::Chrono_core
 )
 ########
 
@@ -112,7 +151,7 @@ target_compile_definitions(Kinetis PRIVATE
 )
 
 target_include_directories(Kinetis PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/Backend/metal-cpp
+        ${KINETIS_METAL_CPP_DIR}
 )
 
 
