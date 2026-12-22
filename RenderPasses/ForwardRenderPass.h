@@ -10,7 +10,7 @@
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
     public:
-        ForwardRenderPass(NS::SharedPtr<MTK::View> view);
+        ForwardRenderPass(MTL::Device *device, NS::SharedPtr<MTK::View> view);
         const std::string label = "Forward Render Pass";
         /**
          *      Add the following:
@@ -31,6 +31,7 @@ namespace kinetis {
         NS::SharedPtr<MTL::Buffer> _indexBuffer;
         NS::SharedPtr<MTL::Texture> _depthTexture;
         NS::SharedPtr<MTL::DepthStencilState> _depthStencilState;
+        NS::SharedPtr<MTL::Device> _device;
         NS::UInteger _depthWidth = 0;
         NS::UInteger _depthHeight = 0;
     };

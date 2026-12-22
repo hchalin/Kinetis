@@ -14,7 +14,7 @@
 /**
  * @class RenderPass
  * @brief Pure ABC, derive from this class when creating a new Render Pass
- *
+ *  Not every render pass ne
  * This is an interface
  */
 namespace kinetis {

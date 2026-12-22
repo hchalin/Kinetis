@@ -9,7 +9,7 @@
 namespace kinetis {
     Renderer::Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view) : _pDevice(pDevice),
                                                _commandQueue(NS::TransferPtr(_pDevice->newCommandQueue())),
-                                               _forwardRenderPass(std::move(view))
+                                               _forwardRenderPass(_pDevice, std::move(view))
     {
 
     }
@@ -26,11 +26,6 @@ namespace kinetis {
                         const Matrix4x4 &viewProjection) {
         //* Auto Release Pool, no need to call release()
         auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
-
-        const auto drawableSize = pView->drawableSize();
-        if (drawableSize.width <= 0.0 || drawableSize.height <= 0.0) return;
-
-        _forwardRenderPass.resize(pView, drawableSize);
 
         //* Get the current render pass from view
         auto *renderPass = pView->currentRenderPassDescriptor();
