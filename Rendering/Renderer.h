@@ -26,6 +26,7 @@ namespace kinetis {
 
   private:
     MTL::Device *_pDevice;
+    NS::SharedPtr<MTK::View> _view;
     NS::SharedPtr<MTL::CommandQueue> _commandQueue;
 
     ForwardRenderPass _forwardRenderPass;

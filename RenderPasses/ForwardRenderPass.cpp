@@ -64,15 +64,12 @@ namespace kinetis {
     }
   }
 
-  ForwardRenderPass::ForwardRenderPass(MTL::Device *device,NS::SharedPtr<MTK::View> view) :
-  RenderPass(std::move(view)),
+  ForwardRenderPass::ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf) :
     _device(NS::RetainPtr(device)) {
     if (!_device) {
       throw std::runtime_error("ForwardRenderPass initialization failed: the MTK::View has no Metal device.");
     }
 
-    // Disable automatic depth texture management by MTK::View, we're creating our own
-    _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
 
     auto libraryPath = NS::TransferPtr(
       NS::String::alloc()->init(KINETIS_METALLIB_PATH, NS::UTF8StringEncoding));
@@ -111,7 +108,7 @@ namespace kinetis {
     pipelineDescriptor->setVertexFunction(vertexFunction.get());
     pipelineDescriptor->setFragmentFunction(fragmentFunction.get());
     pipelineDescriptor->setVertexDescriptor(vertexDescriptor.get());
-    pipelineDescriptor->colorAttachments()->object(0)->setPixelFormat(_view->colorPixelFormat());
+    pipelineDescriptor->colorAttachments()->object(0)->setPixelFormat(cpf);
     pipelineDescriptor->setDepthAttachmentPixelFormat(MTL::PixelFormat::PixelFormatDepth32Float);
 
     error = nullptr;
@@ -141,8 +138,6 @@ namespace kinetis {
       throw std::runtime_error(
         "ForwardRenderPass initialization failed: could not create the shared index buffer.");
     }
-
-    resize(_view.get(), _view->drawableSize());
   }
 
   NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(
@@ -166,7 +161,7 @@ namespace kinetis {
     return texture;
   }
 
-  void ForwardRenderPass::resize(MTK::View *, CGSize size) {
+  void ForwardRenderPass::resize( CGSize size) {
     if (size.width <= 0.0 || size.height <= 0.0) {
       return;
     }

@@ -10,7 +10,7 @@
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
     public:
-        ForwardRenderPass(MTL::Device *device, NS::SharedPtr<MTK::View> view);
+        ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf);
         const std::string label = "Forward Render Pass";
         /**
          *      Add the following:
@@ -20,7 +20,7 @@ namespace kinetis {
          */
         void draw(MTL::RenderCommandEncoder *encoder, const RenderItem &item,
                   const Matrix4x4 &viewProjection) override;
-        void resize(MTK::View *view, CGSize size) override;
+        void resize(CGSize size) override;
         void configureRenderPass(MTL::RenderPassDescriptor *descriptor) override;
 
     private:

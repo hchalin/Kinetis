@@ -7,10 +7,15 @@
 #include <utility>
 
 namespace kinetis {
-    Renderer::Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view) : _pDevice(pDevice),
-                                               _commandQueue(NS::TransferPtr(_pDevice->newCommandQueue())),
-                                               _forwardRenderPass(_pDevice, std::move(view))
+  Renderer::Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view) : _pDevice(pDevice),
+                                                                            _view(view),
+                                                                            _commandQueue(
+                                                                              NS::TransferPtr(
+                                                                                _pDevice->newCommandQueue())),
+                                                                            _forwardRenderPass(_pDevice, view->colorPixelFormat())
     {
+      // Disable automatic depth texture management by MTK::View, we're creating our own
+      _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
 
     }
 
@@ -19,7 +24,7 @@ namespace kinetis {
     }
 
     void Renderer::resize(MTK::View *view, CGSize size) {
-     _forwardRenderPass.resize(view, size);
+     _forwardRenderPass.resize(size);
     }
 
     void Renderer::draw(MTK::View *pView, std::span<const RenderItem> items,

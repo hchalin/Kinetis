@@ -22,7 +22,7 @@ namespace kinetis {
     public:
         virtual ~RenderPass() = default;
 
-        virtual void resize(MTK::View *view, CGSize size) = 0;
+        virtual void resize(CGSize size) = 0;
 
         virtual void configureRenderPass(MTL::RenderPassDescriptor *descriptor) {}
 
@@ -32,10 +32,6 @@ namespace kinetis {
     private:
 
     protected:
-        // Constructor
-        explicit RenderPass(NS::SharedPtr<MTK::View> view) : _view(std::move(view)) {
-        };
-        NS::SharedPtr<MTK::View> _view;
         const std::string label;
     };
 }
