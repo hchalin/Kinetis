@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <utility>
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
 #include "../Rendering/RenderItem.h"
@@ -32,7 +33,7 @@ namespace kinetis {
 
     protected:
         // Constructor
-        explicit RenderPass(NS::SharedPtr<MTK::View> view) : _view(view) {
+        explicit RenderPass(NS::SharedPtr<MTK::View> view) : _view(std::move(view)) {
         };
         NS::SharedPtr<MTK::View> _view;
         const std::string label;

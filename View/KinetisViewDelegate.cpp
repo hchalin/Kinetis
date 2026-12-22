@@ -27,6 +27,7 @@ namespace kinetis {
         if (size.width > 0.0 && size.height > 0.0) {
             _camera.setAspectRatio(static_cast<float>(size.width / size.height));
         }
+        _pRenderer->resize(pView, size);
     }
 
     void KinetisViewDelegate::drawInMTKView(MTK::View *pView) {

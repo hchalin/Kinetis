@@ -39,14 +39,10 @@ namespace kinetis {
     }
 
     void Camera::setAspectRatio(float aspectRatio) {
-        static_cast<void>(makePerspectiveMatrix(
-            _fieldOfViewRadians, aspectRatio, _nearPlane, _farPlane));
         _aspectRatio = aspectRatio;
     }
 
     void Camera::setClipPlanes(float nearPlane, float farPlane) {
-        static_cast<void>(makePerspectiveMatrix(
-            _fieldOfViewRadians, _aspectRatio, nearPlane, farPlane));
         _nearPlane = nearPlane;
         _farPlane = farPlane;
     }

@@ -13,19 +13,21 @@
 #include "RenderPasses/ForwardRenderPass.h"
 
 namespace kinetis {
-    class Renderer final {
-    public:
-        explicit Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view);
+  class Renderer final {
+  public:
+    explicit Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view);
 
-        ~Renderer();
+    ~Renderer();
 
-        void draw(MTK::View *pView, std::span<const RenderItem> items,
-                  const Matrix4x4 &viewProjection);
+    void resize(MTK::View *view, CGSize size);
 
-    private:
-        MTL::Device *_pDevice;
-        NS::SharedPtr<MTL::CommandQueue> _commandQueue;
+    void draw(MTK::View *pView, std::span<const RenderItem> items,
+              const Matrix4x4 &viewProjection);
 
-        ForwardRenderPass _forwardRenderPass;
-    };
+  private:
+    MTL::Device *_pDevice;
+    NS::SharedPtr<MTL::CommandQueue> _commandQueue;
+
+    ForwardRenderPass _forwardRenderPass;
+  };
 }

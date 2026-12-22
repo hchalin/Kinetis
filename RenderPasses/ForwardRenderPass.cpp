@@ -60,7 +60,7 @@ namespace kinetis {
         }
     }
 
-    ForwardRenderPass::ForwardRenderPass(NS::SharedPtr<MTK::View> view): RenderPass(view) {
+    ForwardRenderPass::ForwardRenderPass(NS::SharedPtr<MTK::View> view): RenderPass(std::move(view)) {
         auto *device = _view ? _view->device() : nullptr;
         if (!device) {
             throw std::runtime_error("ForwardRenderPass initialization failed: the MTK::View has no Metal device.");
@@ -135,20 +135,16 @@ namespace kinetis {
                 "ForwardRenderPass initialization failed: could not create the shared index buffer.");
         }
 
+        resize(_view.get(), _view->drawableSize());
     }
 
-    void ForwardRenderPass::resize(MTK::View *view, CGSize size) {
-        if (size.width <= 0.0 || size.height <= 0.0) {
-            return;
-        }
-
-        const auto width = static_cast<NS::UInteger>(size.width);
-        const auto height = static_cast<NS::UInteger>(size.height);
-        if (_depthTexture && width == _depthWidth && height == _depthHeight) {
-            return;
-        }
-
+    NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(
+        NS::UInteger width, NS::UInteger height) const {
         auto descriptor = NS::TransferPtr(MTL::TextureDescriptor::alloc()->init());
+        if (!descriptor) {
+            throw std::runtime_error("ForwardRenderPass resize failed: could not create a depth texture descriptor.");
+        }
+
         descriptor->setTextureType(MTL::TextureType::TextureType2D);
         descriptor->setPixelFormat(MTL::PixelFormat::PixelFormatDepth32Float);
         descriptor->setWidth(width);
@@ -156,11 +152,28 @@ namespace kinetis {
         descriptor->setStorageMode(MTL::StorageMode::StorageModePrivate);
         descriptor->setUsage(MTL::TextureUsageRenderTarget);
 
-        auto depthTexture = NS::TransferPtr(_view->device()->newTexture(descriptor.get()));
-        if (!depthTexture) {
+        auto texture = NS::TransferPtr(_view->device()->newTexture(descriptor.get()));
+        if (!texture) {
             throw std::runtime_error("ForwardRenderPass resize failed: could not create the depth texture.");
         }
+        return texture;
+    }
 
+    void ForwardRenderPass::resize(MTK::View *, CGSize size) {
+        if (size.width <= 0.0 || size.height <= 0.0) {
+            return;
+        }
+
+        const auto width = static_cast<NS::UInteger>(size.width);
+        const auto height = static_cast<NS::UInteger>(size.height);
+        if (width == 0 || height == 0) {
+            return;
+        }
+        if (_depthTexture && width == _depthWidth && height == _depthHeight) {
+            return;
+        }
+
+        auto depthTexture = createDepthTexture(width, height);
         _depthTexture = std::move(depthTexture);
         _depthWidth = width;
         _depthHeight = height;
