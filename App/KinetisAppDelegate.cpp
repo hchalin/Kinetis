@@ -20,10 +20,15 @@ void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification *pNotifi
     //* Define the frame size
     constexpr CGRect frame = {.origin = {100.0, 100.0}, .size = {1024, 1024}};
 
+  auto style = NS::WindowStyleMaskTitled |
+             NS::WindowStyleMaskClosable |
+             NS::WindowStyleMaskMiniaturizable |
+             NS::WindowStyleMaskResizable;
+
      //*  Create a window
     NS::Window* _pWindow = NS::Window::alloc()->init(
         frame,
-        NS::WindowStyleMaskClosable|NS::WindowStyleMaskTitled,
+        style,
         NS::BackingStoreBuffered,
         false);
     _window = NS::TransferPtr(_pWindow);

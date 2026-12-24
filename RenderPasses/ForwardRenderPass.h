@@ -10,7 +10,7 @@
 namespace kinetis {
     class ForwardRenderPass final : public RenderPass {
     public:
-        ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf);
+        ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf, CGSize size);
         const std::string label = "Forward Render Pass";
         /**
          *      Add the following:
@@ -24,7 +24,7 @@ namespace kinetis {
         void configureRenderPass(MTL::RenderPassDescriptor *descriptor) override;
 
     private:
-        NS::SharedPtr<MTL::Texture> createDepthTexture(NS::UInteger width, NS::UInteger height) const;
+        NS::SharedPtr<MTL::Texture> createDepthTexture(CGSize size) const;
 
         NS::SharedPtr<MTL::RenderPipelineState> _pipelineState;
         NS::SharedPtr<MTL::Buffer> _vertexBuffer;

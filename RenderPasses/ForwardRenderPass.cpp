@@ -64,7 +64,7 @@ namespace kinetis {
     }
   }
 
-  ForwardRenderPass::ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf) :
+  ForwardRenderPass::ForwardRenderPass(MTL::Device *device, MTL::PixelFormat cpf, CGSize size) :
     _device(NS::RetainPtr(device)) {
     if (!_device) {
       throw std::runtime_error("ForwardRenderPass initialization failed: the MTK::View has no Metal device.");
@@ -138,10 +138,19 @@ namespace kinetis {
       throw std::runtime_error(
         "ForwardRenderPass initialization failed: could not create the shared index buffer.");
     }
+
+    // Depth Texuture
+    _depthTexture = createDepthTexture(size);
   }
 
-  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(
-    NS::UInteger width, NS::UInteger height) const {
+  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(CGSize size
+  ) const {
+
+    const auto width = static_cast<NS::UInteger>(size.width);
+    const auto height = static_cast<NS::UInteger>(size.height);
+    if (width == 0 || height == 0) {
+      return nullptr;
+    }
     auto descriptor = NS::TransferPtr(MTL::TextureDescriptor::alloc()->init());
     if (!descriptor) {
       throw std::runtime_error("ForwardRenderPass resize failed: could not create a depth texture descriptor.");
@@ -162,23 +171,16 @@ namespace kinetis {
   }
 
   void ForwardRenderPass::resize( CGSize size) {
-    if (size.width <= 0.0 || size.height <= 0.0) {
+    if (_depthTexture &&
+        size.width == static_cast<CGFloat>(_depthWidth) &&
+        size.height == static_cast<CGFloat>(_depthHeight)) {
       return;
     }
 
-    const auto width = static_cast<NS::UInteger>(size.width);
-    const auto height = static_cast<NS::UInteger>(size.height);
-    if (width == 0 || height == 0) {
-      return;
-    }
-    if (_depthTexture && width == _depthWidth && height == _depthHeight) {
-      return;
-    }
-
-    auto depthTexture = createDepthTexture(width, height);
-    _depthTexture = std::move(depthTexture);
-    _depthWidth = width;
-    _depthHeight = height;
+    // Create a new depth texture every resize
+    _depthTexture = createDepthTexture(size);
+    _depthWidth = _depthTexture->height();
+    _depthHeight = _depthTexture->width();
   }
 
   void ForwardRenderPass::configureRenderPass(MTL::RenderPassDescriptor *descriptor) {

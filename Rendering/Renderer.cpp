@@ -12,10 +12,12 @@ namespace kinetis {
                                                                             _commandQueue(
                                                                               NS::TransferPtr(
                                                                                 _pDevice->newCommandQueue())),
-                                                                            _forwardRenderPass(_pDevice, view->colorPixelFormat())
+                                                                            _forwardRenderPass(_pDevice, view->colorPixelFormat(),
+                                                                              _view->drawableSize())
     {
       // Disable automatic depth texture management by MTK::View, we're creating our own
       _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
+    _forwardRenderPass.resize(_view->drawableSize());
 
     }
 
