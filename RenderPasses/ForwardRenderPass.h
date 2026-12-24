@@ -32,7 +32,5 @@ namespace kinetis {
         NS::SharedPtr<MTL::Texture> _depthTexture;
         NS::SharedPtr<MTL::DepthStencilState> _depthStencilState;
         NS::SharedPtr<MTL::Device> _device;
-        NS::UInteger _depthWidth = 0;
-        NS::UInteger _depthHeight = 0;
     };
 } // kinetis

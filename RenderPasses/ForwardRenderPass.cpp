@@ -139,8 +139,8 @@ namespace kinetis {
         "ForwardRenderPass initialization failed: could not create the shared index buffer.");
     }
 
-    // Depth Texuture
-    _depthTexture = createDepthTexture(size);
+    // Set the depth texture
+    resize(size);
   }
 
   NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(CGSize size
@@ -151,6 +151,8 @@ namespace kinetis {
     if (width == 0 || height == 0) {
       return nullptr;
     }
+    if (width == _depthTexture->width() && height == _depthTexture->height()) { return _depthTexture; }
+
     auto descriptor = NS::TransferPtr(MTL::TextureDescriptor::alloc()->init());
     if (!descriptor) {
       throw std::runtime_error("ForwardRenderPass resize failed: could not create a depth texture descriptor.");
@@ -171,16 +173,8 @@ namespace kinetis {
   }
 
   void ForwardRenderPass::resize( CGSize size) {
-    if (_depthTexture &&
-        size.width == static_cast<CGFloat>(_depthWidth) &&
-        size.height == static_cast<CGFloat>(_depthHeight)) {
-      return;
-    }
-
     // Create a new depth texture every resize
     _depthTexture = createDepthTexture(size);
-    _depthWidth = _depthTexture->width();
-    _depthHeight = _depthTexture->height();
   }
 
   void ForwardRenderPass::configureRenderPass(MTL::RenderPassDescriptor *descriptor) {
