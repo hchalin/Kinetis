@@ -143,16 +143,8 @@ namespace kinetis {
     resize(size);
   }
 
-  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(CGSize size
+  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(NS::Integer w, NS::Integer h
   ) const {
-
-    const auto width = static_cast<NS::UInteger>(size.width);
-    const auto height = static_cast<NS::UInteger>(size.height);
-    if (width == 0 || height == 0) {
-      return nullptr;
-    }
-    if (width == _depthTexture->width() && height == _depthTexture->height()) { return _depthTexture; }
-
     auto descriptor = NS::TransferPtr(MTL::TextureDescriptor::alloc()->init());
     if (!descriptor) {
       throw std::runtime_error("ForwardRenderPass resize failed: could not create a depth texture descriptor.");
@@ -160,8 +152,8 @@ namespace kinetis {
 
     descriptor->setTextureType(MTL::TextureType::TextureType2D);
     descriptor->setPixelFormat(MTL::PixelFormat::PixelFormatDepth32Float);
-    descriptor->setWidth(width);
-    descriptor->setHeight(height);
+    descriptor->setWidth(w);
+    descriptor->setHeight(h);
     descriptor->setStorageMode(MTL::StorageMode::StorageModePrivate);
     descriptor->setUsage(MTL::TextureUsageRenderTarget);
 
@@ -173,8 +165,15 @@ namespace kinetis {
   }
 
   void ForwardRenderPass::resize( CGSize size) {
+    const auto width = static_cast<NS::UInteger>(size.width);
+    const auto height = static_cast<NS::UInteger>(size.height);
+    if (width == 0 || height == 0) {
+      return;
+    }
+
+    if (_depthTexture && width == _depthTexture->width() && height == _depthTexture->height()) { return; }
     // Create a new depth texture every resize
-    _depthTexture = createDepthTexture(size);
+    _depthTexture = createDepthTexture(width, height);
   }
 
   void ForwardRenderPass::configureRenderPass(MTL::RenderPassDescriptor *descriptor) {

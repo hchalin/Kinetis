@@ -24,7 +24,7 @@ namespace kinetis {
         void configureRenderPass(MTL::RenderPassDescriptor *descriptor) override;
 
     private:
-        NS::SharedPtr<MTL::Texture> createDepthTexture(CGSize size) const;
+        NS::SharedPtr<MTL::Texture> createDepthTexture(NS::Integer w, NS::Integer h) const;
 
         NS::SharedPtr<MTL::RenderPipelineState> _pipelineState;
         NS::SharedPtr<MTL::Buffer> _vertexBuffer;
