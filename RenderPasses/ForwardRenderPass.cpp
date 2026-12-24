@@ -179,8 +179,8 @@ namespace kinetis {
 
     // Create a new depth texture every resize
     _depthTexture = createDepthTexture(size);
-    _depthWidth = _depthTexture->height();
-    _depthHeight = _depthTexture->width();
+    _depthWidth = _depthTexture->width();
+    _depthHeight = _depthTexture->height();
   }
 
   void ForwardRenderPass::configureRenderPass(MTL::RenderPassDescriptor *descriptor) {
