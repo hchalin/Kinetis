@@ -15,7 +15,7 @@
 namespace kinetis {
   class Renderer final {
   public:
-    explicit Renderer(MTL::Device *pDevice, NS::SharedPtr<MTK::View> view);
+    explicit Renderer(MTL::Device *pDevice, MTL::PixelFormat cpf, CGSize size);
 
     ~Renderer();
 
@@ -26,7 +26,6 @@ namespace kinetis {
 
   private:
     MTL::Device *_pDevice;
-    NS::SharedPtr<MTK::View> _view;
     NS::SharedPtr<MTL::CommandQueue> _commandQueue;
 
     ForwardRenderPass _forwardRenderPass;

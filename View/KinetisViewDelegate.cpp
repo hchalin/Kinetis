@@ -10,7 +10,7 @@
 namespace kinetis {
     KinetisViewDelegate::KinetisViewDelegate(MTL::Device *pDevice, Simulation &sim, NS::SharedPtr<MTK::View> view)
         : MTK::ViewDelegate(),
-          _pRenderer(std::make_unique<Renderer>(pDevice, view)),
+          _pRenderer(std::make_unique<Renderer>(pDevice, view->colorPixelFormat(), view->drawableSize())),
           _simulation(sim), _scheduler(sim) {
         const auto drawableSize = view->drawableSize();
         if (drawableSize.width > 0.0 && drawableSize.height > 0.0) {
