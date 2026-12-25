@@ -9,6 +9,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <format>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -165,12 +166,16 @@ namespace kinetis {
   }
 
   void ForwardRenderPass::resize( const CGSize size) {
-    const auto width = static_cast<NS::UInteger>(size.width);
-    const auto height = static_cast<NS::UInteger>(size.height);
-    if (width == 0 || height == 0) {
+    // Verify new texture diminsions
+    if (size.width < 1.0 || size.height < 1.0) {
       return;
     }
 
+    // Cast
+    const auto width = static_cast<NS::UInteger>(size.width);
+    const auto height = static_cast<NS::UInteger>(size.height);
+
+    // Reuse the existing texture if dimensions are unchanged.
     if (_depthTexture && width == _depthTexture->width() && height == _depthTexture->height()) { return; }
     // Create a new depth texture every resize
     _depthTexture = createDepthTexture(width, height);

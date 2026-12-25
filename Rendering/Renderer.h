@@ -25,7 +25,6 @@ namespace kinetis {
               const Matrix4x4 &viewProjection);
 
   private:
-    MTL::Device *_pDevice;
     NS::SharedPtr<MTL::CommandQueue> _commandQueue;
 
     ForwardRenderPass _forwardRenderPass;
