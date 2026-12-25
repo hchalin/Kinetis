@@ -19,7 +19,7 @@
 namespace kinetis {
     class KinetisAppDelegate : public NS::ApplicationDelegate {
     public:
-        ~KinetisAppDelegate() override;
+        ~KinetisAppDelegate() override = default;
 
         void applicationDidFinishLaunching(NS::Notification *pNotification) override;
 

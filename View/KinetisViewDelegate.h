@@ -15,14 +15,12 @@
 #include "Simulation/Simulation.h"
 
 
-class Renderer;
-
 namespace kinetis {
   class KinetisViewDelegate : public MTK::ViewDelegate {
   public:
     KinetisViewDelegate(MTL::Device *pDevice, kinetis::Simulation &sim, MTK::View *view);
 
-    ~KinetisViewDelegate() override;
+    ~KinetisViewDelegate() override = default;
 
     void drawableSizeWillChange(MTK::View *pView, CGSize size) override;
 

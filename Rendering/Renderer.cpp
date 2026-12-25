@@ -9,15 +9,10 @@
 namespace kinetis {
   Renderer::Renderer(MTL::Device *pDevice, const MTL::PixelFormat cpf, const CGSize size)
     : _pDevice(pDevice),
-      // _view(view),
       _commandQueue(NS::TransferPtr(_pDevice->newCommandQueue())),
       _forwardRenderPass(_pDevice, cpf, size)
   {
     _forwardRenderPass.resize(size);
-  }
-
-  Renderer::~Renderer()
-  {
   }
 
   void Renderer::resize(CGSize size)

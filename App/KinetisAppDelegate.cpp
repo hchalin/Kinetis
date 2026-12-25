@@ -9,9 +9,6 @@
 namespace kinetis {
 
 
-KinetisAppDelegate::~KinetisAppDelegate() {
-}
-
 /**
  *      This function gets called automatically, and acts as the applicaitons constructor
  */

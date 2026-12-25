@@ -17,7 +17,7 @@ namespace kinetis {
   public:
     explicit Renderer(MTL::Device *pDevice, MTL::PixelFormat cpf, CGSize size);
 
-    ~Renderer();
+    ~Renderer() = default;
 
     void resize(CGSize size);
 
