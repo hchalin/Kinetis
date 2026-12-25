@@ -43,7 +43,7 @@ void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification *pNotifi
     _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
 
     //* create and assign view delegate to view
-    _viewDelegate = std::make_unique<KinetisViewDelegate>(_device.get(), _simulation, _view);
+    _viewDelegate = std::make_unique<KinetisViewDelegate>(_device.get(), _simulation, _view.get());
     _view->setDelegate( _viewDelegate.get() );
 
     _window->setContentView( _view.get());

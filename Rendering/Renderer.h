@@ -19,7 +19,7 @@ namespace kinetis {
 
     ~Renderer();
 
-    void resize(MTK::View *view, CGSize size);
+    void resize(CGSize size);
 
     void draw(MTK::View *pView, std::span<const RenderItem> items,
               const Matrix4x4 &viewProjection);

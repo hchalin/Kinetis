@@ -8,7 +8,7 @@
 #include <array>
 
 namespace kinetis {
-    KinetisViewDelegate::KinetisViewDelegate(MTL::Device *pDevice, Simulation &sim, NS::SharedPtr<MTK::View> view)
+    KinetisViewDelegate::KinetisViewDelegate(MTL::Device *pDevice, Simulation &sim, MTK::View *view)
         : MTK::ViewDelegate(),
           _pRenderer(std::make_unique<Renderer>(pDevice, view->colorPixelFormat(), view->drawableSize())),
           _simulation(sim), _scheduler(sim) {
@@ -27,7 +27,7 @@ namespace kinetis {
         if (size.width > 0.0 && size.height > 0.0) {
             _camera.setAspectRatio(static_cast<float>(size.width / size.height));
         }
-        _pRenderer->resize(pView, size);
+        _pRenderer->resize(size);
     }
 
     void KinetisViewDelegate::drawInMTKView(MTK::View *pView) {

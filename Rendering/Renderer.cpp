@@ -20,7 +20,7 @@ namespace kinetis {
   {
   }
 
-  void Renderer::resize(MTK::View *view, CGSize size)
+  void Renderer::resize(CGSize size)
   {
     _forwardRenderPass.resize(size);
   }

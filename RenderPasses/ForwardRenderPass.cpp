@@ -143,7 +143,7 @@ namespace kinetis {
     resize(size);
   }
 
-  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(NS::Integer w, NS::Integer h
+  NS::SharedPtr<MTL::Texture> ForwardRenderPass::createDepthTexture(NS::UInteger w, NS::UInteger h
   ) const {
     auto descriptor = NS::TransferPtr(MTL::TextureDescriptor::alloc()->init());
     if (!descriptor) {
@@ -164,7 +164,7 @@ namespace kinetis {
     return texture;
   }
 
-  void ForwardRenderPass::resize( CGSize size) {
+  void ForwardRenderPass::resize( const CGSize size) {
     const auto width = static_cast<NS::UInteger>(size.width);
     const auto height = static_cast<NS::UInteger>(size.height);
     if (width == 0 || height == 0) {

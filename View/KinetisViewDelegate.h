@@ -20,11 +20,11 @@ class Renderer;
 namespace kinetis {
   class KinetisViewDelegate : public MTK::ViewDelegate {
   public:
-    KinetisViewDelegate(MTL::Device *pDevice, kinetis::Simulation &sim, NS::SharedPtr<MTK::View> view);
+    KinetisViewDelegate(MTL::Device *pDevice, kinetis::Simulation &sim, MTK::View *view);
 
     ~KinetisViewDelegate() override;
 
-    void drawableSizeWillChange(class MTK::View *pView, CGSize size) override;
+    void drawableSizeWillChange(MTK::View *pView, CGSize size) override;
 
     void drawInMTKView(class MTK::View *pView) override;
 
