@@ -74,6 +74,9 @@ add_executable(Kinetis
         View/Scheduler.h
         RenderPasses/ForwardRenderPass.cpp
         RenderPasses/ForwardRenderPass.h
+        Scene/Scene.cpp
+        Scene/Scene.h
+        Scene/SceneObject.h
 )
 
 find_package(Chrono 10.0.0 EXACT QUIET CONFIG)

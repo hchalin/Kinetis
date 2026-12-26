@@ -181,6 +181,9 @@ namespace kinetis {
     _depthTexture = createDepthTexture(width, height);
   }
 
+  /**
+   * @param descriptor
+   */
   void ForwardRenderPass::configureRenderPass(MTL::RenderPassDescriptor *descriptor) {
     if (!_depthTexture) {
       throw std::runtime_error("ForwardRenderPass cannot configure a render pass without a depth texture.");
