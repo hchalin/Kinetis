@@ -31,7 +31,7 @@ namespace kinetis {
 
     private:
         chrono::ChSystemNSC _systemNCS;
-        std::shared_ptr<chrono::ChBody> _fallingBody;
+        std::shared_ptr<chrono::ChBody> _fallingBody1;
         std::shared_ptr<chrono::ChBody> _fallingBody2;
         std::shared_ptr<chrono::ChBody> _floorBody;
         chrono::ChVector3d _floorDimensions{20.0, 20.0, 0.5};

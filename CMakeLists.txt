@@ -77,6 +77,9 @@ add_executable(Kinetis
         Scene/Scene.cpp
         Scene/Scene.h
         Scene/SceneObject.h
+        Rendering/Mesh.cpp
+        Rendering/Mesh.h
+        Rendering/Color.h
 )
 
 find_package(Chrono 10.0.0 EXACT QUIET CONFIG)

@@ -10,28 +10,32 @@
 #include <memory>
 
 #include "../View/KinetisViewDelegate.h"
+#include "Scene/Scene.h"
 #include "Simulation/Simulation.h"
 
 
 /**
  *      This is the application 'controller'
  */
-namespace kinetis {
-    class KinetisAppDelegate : public NS::ApplicationDelegate {
+namespace kinetis
+{
+    class KinetisAppDelegate : public NS::ApplicationDelegate
+    {
     public:
         ~KinetisAppDelegate() override = default;
 
-        void applicationDidFinishLaunching(NS::Notification *pNotification) override;
+        void applicationDidFinishLaunching(NS::Notification* pNotification) override;
 
-        void applicationWillFinishLaunching(NS::Notification *pNotification) override;
+        void applicationWillFinishLaunching(NS::Notification* pNotification) override;
 
-        bool applicationShouldTerminateAfterLastWindowClosed(NS::Application *pSender) override;
+        bool applicationShouldTerminateAfterLastWindowClosed(NS::Application* pSender) override;
 
     private:
         NS::SharedPtr<NS::Window> _window;
         NS::SharedPtr<MTK::View> _view;
         NS::SharedPtr<MTL::Device> _device;
         kinetis::Simulation _simulation;
+        kinetis::Scene _scene;
         std::unique_ptr<KinetisViewDelegate> _viewDelegate;
     };
 }

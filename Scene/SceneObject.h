@@ -5,7 +5,8 @@
 
 #include <sys/types.h>
 
-#include "Rendering/RenderItem.h"
+#include "Rendering/Color.h"
+#include "Rendering/Mesh.h"
 #include "Rendering/Transform.h"
 
 namespace kinetis {
@@ -21,6 +22,6 @@ namespace kinetis {
     Transform transform;
     Color color{};
     bool isVisible {true};
-    using MeshHandle = std::uint32_t;
+    MeshHandle meshHandle {InvalidMeshHandle};
   };
 }

@@ -27,7 +27,7 @@ namespace kinetis {
     }
 
     void Simulation::initializeDemoScene() {
-        if (_fallingBody) {
+        if (_fallingBody1) {
             return;
         }
 
@@ -48,27 +48,27 @@ namespace kinetis {
         /*
          *  Box - Defined in kinetis renderer
          */
-        _fallingBody = std::make_shared<chrono::ChBodyEasyBox>(
+        _fallingBody1 = std::make_shared<chrono::ChBodyEasyBox>(
             1.0, 1.0, 1.0, 1000.0, false, true, material);
-        _fallingBody->SetPos({-0.5, 0.0, 8.0});
-        _fallingBody->SetFixed(false);
-        _systemNCS.AddBody(_fallingBody);
+        _fallingBody1->SetPos({-0.5, 0.0, 8.0});
+        _fallingBody1->SetFixed(false);
+        _systemNCS.AddBody(_fallingBody1);
 
         /*
          *  Box - Not defined in kinetis renderer
          */
         _fallingBody2 = std::make_shared<chrono::ChBodyEasyBox>(
             1.0, 1.0, 1.0, 1000.0, false, true, material);
-        _fallingBody2->SetPos({0.0, 0.0, 4.0});
+        _fallingBody2->SetPos({0.0, -0.9, 2.0});
         _fallingBody2->SetFixed(false);
         _systemNCS.AddBody(_fallingBody2);
     }
 
     const chrono::ChBody &Simulation::fallingBody() const {
-        if (!_fallingBody) {
+        if (!_fallingBody1) {
             throw std::logic_error("The demo rigid body has not been initialized.");
         }
-        return *_fallingBody;
+        return *_fallingBody1;
     }
     const chrono::ChBody &Simulation::fallingBody2() const {
         if (!_fallingBody2) {

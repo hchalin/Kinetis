@@ -1,14 +1,10 @@
 #pragma once
 
+#include "Color.h"
 #include "Transform.h"
+#include "Rendering/Mesh.h"
 
 namespace kinetis {
-  struct Color {
-    float red;
-    float green;
-    float blue;
-    float alpha;
-  };
 
   /**
  * @brief Contains the data required to render a scene object.
@@ -22,5 +18,6 @@ namespace kinetis {
   struct RenderItem {
     Matrix4x4 modelTransform = identityMatrix();
     Color color{1.0F, 0.0F, 0.0F, 1.0F};
+    MeshHandle meshHandle {InvalidMeshHandle};
   };
 }
