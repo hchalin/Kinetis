@@ -21,8 +21,13 @@ namespace kinetis {
 
     void resize(CGSize size);
 
+    /*
+     *    TODO:
+     */
     void draw(MTK::View *pView, std::span<const RenderItem> items,
               const Matrix4x4 &viewProjection);
+
+    void update(){};
 
   private:
     NS::SharedPtr<MTL::CommandQueue> _commandQueue;

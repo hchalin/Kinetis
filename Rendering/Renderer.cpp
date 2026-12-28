@@ -43,7 +43,7 @@ namespace kinetis {
 
     //* Encode Commands
     for (const auto &item: items) {
-      _forwardRenderPass.draw(pEncoder, item, viewProjection);
+      _forwardRenderPass.draw(pEncoder, item, viewProjection);    // All items get passed to the rp
     }
 
     //* Stop Encoding

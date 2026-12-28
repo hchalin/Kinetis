@@ -34,6 +34,7 @@ namespace kinetis
         NS::SharedPtr<NS::Window> _window;
         NS::SharedPtr<MTK::View> _view;
         NS::SharedPtr<MTL::Device> _device;
+        std::unique_ptr<Renderer> _renderer;
         kinetis::Simulation _simulation;
         kinetis::Scene _scene;
         std::unique_ptr<KinetisViewDelegate> _viewDelegate;

@@ -7,13 +7,16 @@
 
 #include <array>
 
-namespace kinetis {
-    KinetisViewDelegate::KinetisViewDelegate(MTL::Device *pDevice, Simulation &sim,Scene &scene, MTK::View *view)
+namespace kinetis
+{
+    KinetisViewDelegate::KinetisViewDelegate(Renderer* pRenderer, Simulation& sim, Scene& scene, MTK::View* view)
         : MTK::ViewDelegate(),
-          _pRenderer(std::make_unique<Renderer>(pDevice, view->colorPixelFormat(), view->drawableSize())),
-          _simulation(sim), _scene(scene), _scheduler(sim) {
+          _pRenderer(pRenderer),
+          _simulation(sim), _scene(scene), _scheduler(sim)
+    {
         const auto drawableSize = view->drawableSize();
-        if (drawableSize.width > 0.0 && drawableSize.height > 0.0) {
+        if (drawableSize.width > 0.0 && drawableSize.height > 0.0)
+        {
             _camera.setAspectRatio(
                 static_cast<float>(drawableSize.width / drawableSize.height));
         }
@@ -22,21 +25,25 @@ namespace kinetis {
     }
 
 
-    void KinetisViewDelegate::drawableSizeWillChange(MTK::View *pView, CGSize size) {
-        if (size.width > 0.0 && size.height > 0.0) {
+    void KinetisViewDelegate::drawableSizeWillChange(MTK::View* pView, CGSize size)
+    {
+        if (size.width > 0.0 && size.height > 0.0)
+        {
             _camera.setAspectRatio(static_cast<float>(size.width / size.height));
         }
         _pRenderer->resize(size);
     }
 
-    void KinetisViewDelegate::drawInMTKView(MTK::View *pView)
+    void KinetisViewDelegate::drawInMTKView(MTK::View* pView)
     {
-      _scheduler.timeStep();
-      _scene.update(_simulation);
+        _pRenderer->update();
 
-      const auto renderItems = _scene.renderItems();
+        _scheduler.timeStep();
+        _scene.update(_simulation);
 
-      const auto viewProjection = _camera.viewProjectionMatrix();
-      _pRenderer->draw(pView, renderItems, viewProjection);
+        const auto renderItems = _scene.renderItems();
+
+        const auto viewProjection = _camera.viewProjectionMatrix();
+        _pRenderer->draw(pView, renderItems, viewProjection);
     }
 }

@@ -6,63 +6,65 @@
 #include "../View/KinetisViewDelegate.h"
 
 
-namespace kinetis {
+namespace kinetis
+{
+    /**
+     *      This function gets called automatically, and acts as the applicaitons constructor
+     */
+    void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification* pNotification)
+    {
+        //* Define the frame size
+        constexpr CGRect frame = {.origin = {100.0, 100.0}, .size = {1024, 1024}};
 
+        auto style = NS::WindowStyleMaskTitled |
+            NS::WindowStyleMaskClosable |
+            NS::WindowStyleMaskMiniaturizable |
+            NS::WindowStyleMaskResizable;
 
-/**
- *      This function gets called automatically, and acts as the applicaitons constructor
- */
-void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification *pNotification) {
+        //*  Create a window
+        NS::Window* _pWindow = NS::Window::alloc()->init(
+            frame,
+            style,
+            NS::BackingStoreBuffered,
+            false);
+        _window = NS::TransferPtr(_pWindow);
 
-    //* Define the frame size
-    constexpr CGRect frame = {.origin = {100.0, 100.0}, .size = {1024, 1024}};
+        //* Create Device
+        _device = NS::TransferPtr(MTL::CreateSystemDefaultDevice());
 
-  auto style = NS::WindowStyleMaskTitled |
-             NS::WindowStyleMaskClosable |
-             NS::WindowStyleMaskMiniaturizable |
-             NS::WindowStyleMaskResizable;
+        //* Create base Metal View, set clear color, and pixel format
+        _view = NS::TransferPtr(MTK::View::alloc()->init(frame, _device.get()));
+        _view->setClearColor(MTL::ClearColor::Make(0.0, 0.5, 0.5, 1.0));
+        _view->setColorPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
+        _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
 
-     //*  Create a window
-    NS::Window* _pWindow = NS::Window::alloc()->init(
-        frame,
-        style,
-        NS::BackingStoreBuffered,
-        false);
-    _window = NS::TransferPtr(_pWindow);
+        //* Create renderer
+        _renderer = std::make_unique<Renderer>(_device.get(), _view->colorPixelFormat(), _view->drawableSize());
 
-    //* Create Device
-    _device = NS::TransferPtr(MTL::CreateSystemDefaultDevice());
+        //* create and assign view delegate to view
+        _viewDelegate = std::make_unique<KinetisViewDelegate>( _renderer.get(), _simulation, _scene,
+                                                              _view.get());
+        _view->setDelegate(_viewDelegate.get());
 
-    //* Create base Metal View, set clear color, and pixel format
-    _view = NS::TransferPtr(MTK::View::alloc()->init(frame, _device.get()));
-    _view->setClearColor(MTL::ClearColor::Make(0.0, 0.5, 0.5, 1.0));
-    _view->setColorPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
-    _view->setDepthStencilPixelFormat(MTL::PixelFormat::PixelFormatInvalid);
+        _window->setContentView(_view.get());
+        _window->setTitle(NS::String::string("Kinetis - A Metal based physics engine.", NS::UTF8StringEncoding));
 
-    //* create and assign view delegate to view
-    _viewDelegate = std::make_unique<KinetisViewDelegate>(_device.get(), _simulation, _scene,  _view.get());
-    _view->setDelegate( _viewDelegate.get() );
+        _window->makeKeyAndOrderFront(nullptr);
 
-    _window->setContentView( _view.get());
-    _window->setTitle(NS::String::string("Kinetis - A Metal based physics engine.", NS::UTF8StringEncoding));
+        auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
+        pApp->activateIgnoringOtherApps(true);
+    }
 
-    _window->makeKeyAndOrderFront(nullptr);
-
-    auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
-    pApp->activateIgnoringOtherApps(true);
-
-}
-
-void KinetisAppDelegate::applicationWillFinishLaunching(NS::Notification *pNotification) {
+    void KinetisAppDelegate::applicationWillFinishLaunching(NS::Notification* pNotification)
+    {
 #if 0   // Dont compile
-    auto* pApp = reinterpret_cast< NS::Application* >( pNotification->object() );
-    pApp->setActivationPolicy( NS::ActivationPolicy::ActivationPolicyRegular );
+        auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
+        pApp->setActivationPolicy(NS::ActivationPolicy::ActivationPolicyRegular);
 #endif
+    }
 
-}
-bool KinetisAppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::Application *pSender) {
-    return true;
-}
-
-
+    bool KinetisAppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::Application* pSender)
+    {
+        return true;
+    }
 }

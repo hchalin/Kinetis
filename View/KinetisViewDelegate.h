@@ -19,7 +19,7 @@
 namespace kinetis {
   class KinetisViewDelegate : public MTK::ViewDelegate {
   public:
-    KinetisViewDelegate(MTL::Device *pDevice, kinetis::Simulation &sim, kinetis::Scene &scene,  MTK::View *view);
+    KinetisViewDelegate(kinetis::Renderer *pRenderer, kinetis::Simulation &sim, kinetis::Scene &scene,  MTK::View *view);
 
     ~KinetisViewDelegate() override = default;
 
@@ -30,7 +30,7 @@ namespace kinetis {
 
 
   private:
-    std::unique_ptr<Renderer> _pRenderer;
+    kinetis::Renderer *_pRenderer;
     kinetis::Simulation &_simulation;
     kinetis::Scene &_scene;
     Camera _camera;
