@@ -13,6 +13,11 @@ namespace kinetis
      */
     void KinetisAppDelegate::applicationDidFinishLaunching(NS::Notification* pNotification)
     {
+    }
+
+    void KinetisAppDelegate::applicationWillFinishLaunching(NS::Notification* pNotification)
+    {
+        std::cout << "KinetisAppDelegate::applicationWillFinishLaunching" << std::endl;
         //* Define the frame size
         constexpr CGRect frame = {.origin = {100.0, 100.0}, .size = {1024, 1024}};
 
@@ -21,13 +26,12 @@ namespace kinetis
             NS::WindowStyleMaskMiniaturizable |
             NS::WindowStyleMaskResizable;
 
-        //*  Create a window
-        NS::Window* _pWindow = NS::Window::alloc()->init(
+        //  Window
+        _window = NS::TransferPtr( NS::Window::alloc()->init(
             frame,
             style,
             NS::BackingStoreBuffered,
-            false);
-        _window = NS::TransferPtr(_pWindow);
+            false));
 
         //* Create Device
         _device = NS::TransferPtr(MTL::CreateSystemDefaultDevice());
@@ -53,10 +57,7 @@ namespace kinetis
 
         auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
         pApp->activateIgnoringOtherApps(true);
-    }
 
-    void KinetisAppDelegate::applicationWillFinishLaunching(NS::Notification* pNotification)
-    {
 #if 0   // Dont compile
         auto* pApp = reinterpret_cast<NS::Application*>(pNotification->object());
         pApp->setActivationPolicy(NS::ActivationPolicy::ActivationPolicyRegular);
@@ -65,6 +66,7 @@ namespace kinetis
 
     bool KinetisAppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::Application* pSender)
     {
+        std::cout << "KinetisAppDelegate::applicationShouldTerminateAfterLastWindowClosed" << std::endl;
         return true;
     }
 }
